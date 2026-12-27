@@ -83,12 +83,14 @@ class SettingsActivity : AppCompatActivity() {
                 }
 
                 runOnUiThread {
-                    Toast.makeText(this, "Imported $importedCount dreams ($duplicateCount duplicates skipped)", Toast.LENGTH_LONG).show()
+                    val dreamsText = resources.getQuantityString(R.plurals.imported_dreams_count, importedCount, importedCount)
+                    val duplicatesText = resources.getQuantityString(R.plurals.duplicates_skipped_count, duplicateCount, duplicateCount)
+                    Toast.makeText(this, getString(R.string.import_result_format, dreamsText, duplicatesText), Toast.LENGTH_LONG).show()
                 }
             } catch (e: Exception) {
                 e.printStackTrace()
                 runOnUiThread {
-                    Toast.makeText(this, "Import failed: Check file format", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, R.string.import_failed, Toast.LENGTH_SHORT).show()
                 }
             }
         }.start()
@@ -131,7 +133,11 @@ class SettingsActivity : AppCompatActivity() {
 
         // theme picker (custom adapter that doesnt filter anything)
         val themeSelector = findViewById<AutoCompleteTextView>(R.id.themeSelector)
-        val themes = arrayOf("Light", "Dark", "System Default")
+        val themes = arrayOf(
+            getString(R.string.theme_light),
+            getString(R.string.theme_dark),
+            getString(R.string.theme_system_default)
+        )
 
         // custom adapter so the dropdown doesnt filter out options
         val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line, themes) {
@@ -155,9 +161,9 @@ class SettingsActivity : AppCompatActivity() {
         // set the current theme from prefs
         val currentMode = prefs.getInt("theme_mode", AppCompatDelegate.MODE_NIGHT_YES)
         val initialText = when(currentMode) {
-            AppCompatDelegate.MODE_NIGHT_NO -> "Light"
-            AppCompatDelegate.MODE_NIGHT_YES -> "Dark"
-            else -> "System Default"
+            AppCompatDelegate.MODE_NIGHT_NO -> getString(R.string.theme_light)
+            AppCompatDelegate.MODE_NIGHT_YES -> getString(R.string.theme_dark)
+            else -> getString(R.string.theme_system_default)
         }
         themeSelector.setText(initialText, false)
 
@@ -188,7 +194,7 @@ class SettingsActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.settings_menu, menu)
         val searchItem = menu?.findItem(R.id.action_search)
         val searchView = searchItem?.actionView as SearchView
-        searchView.queryHint = "Search settings..."
+        searchView.queryHint = getString(R.string.search_settings_hint)
 
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
@@ -210,9 +216,9 @@ class SettingsActivity : AppCompatActivity() {
         val dataHeader = findViewById<View>(R.id.headerData)
         val appearanceHeader = findViewById<View>(R.id.headerAppearance)
 
-        val showData = q.isEmpty() || "import export data backup json restore dreams".contains(q)
-        val showAppearance = q.isEmpty() || "theme appearance light dark system style".contains(q)
-        val showAbout = q.isEmpty() || "about midnight version kaz info credits".contains(q)
+        val showData = q.isEmpty() || getString(R.string.settings_search_keywords_data).lowercase().contains(q)
+        val showAppearance = q.isEmpty() || getString(R.string.settings_search_keywords_appearance).lowercase().contains(q)
+        val showAbout = q.isEmpty() || getString(R.string.settings_search_keywords_about).lowercase().contains(q)
 
         dataHeader.visibility = if (showData) View.VISIBLE else View.GONE
         btnImport.visibility = if (showData) View.VISIBLE else View.GONE

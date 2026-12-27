@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -9,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="FIRST CREATED"
+        android:text="@string/dream_info_created"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -26,7 +27,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="LAST MODIFIED"
+        android:text="@string/dream_info_modified"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -43,7 +44,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:text="STATS"
+        android:text="@string/dream_info_stats"
         android:textColor="?android:attr/textColorSecondary"
         android:textSize="12sp"
         android:textStyle="bold"
@@ -53,7 +54,7 @@
         android:id="@+id/textStats"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="0 words | 0 characters"
+        tools:text="0 words | 0 characters"
         android:textColor="?attr/colorOnSurface"
         android:textSize="16sp" />
 

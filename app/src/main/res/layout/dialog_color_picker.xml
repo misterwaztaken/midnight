@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
@@ -9,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Pick Color"
+        android:text="@string/pick_color_title"
         android:textColor="?attr/colorOnSurface"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -37,7 +38,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Hex"
+                android:text="@string/color_hex"
                 android:textColor="@color/tag_default"
                 android:textSize="12sp" />
 
@@ -45,7 +46,7 @@
                 android:id="@+id/pickerHexInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="#FF0000"
+                tools:text="#FF0000"
                 android:textColor="?attr/colorOnSurface"
                 android:textColorHint="#66FFFFFF"
                 android:backgroundTint="@color/tag_default"
@@ -55,7 +56,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="R"
+                android:text="@string/color_red"
                 android:textColor="@color/secondary"
                 android:textSize="12sp"
                 android:layout_marginTop="12dp" />
@@ -70,7 +71,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="G"
+                android:text="@string/color_green"
                 android:textColor="#4CAF50"
                 android:textSize="12sp"
                 android:layout_marginTop="8dp" />
@@ -85,7 +86,7 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="B"
+                android:text="@string/color_blue"
                 android:textColor="#2196F3"
                 android:textSize="12sp"
                 android:layout_marginTop="8dp" />
@@ -104,7 +105,7 @@
         android:id="@+id/btnApplyColor"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Apply"
+        android:text="@string/apply"
         android:layout_marginTop="16dp"
         style="@style/Widget.Material3.Button.TonalButton" />
 

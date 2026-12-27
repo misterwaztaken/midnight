@@ -5,14 +5,14 @@
         <item
             android:id="@+id/nav_all_dreams"
             android:icon="@drawable/ic_book"
-            android:title="All Dreams" />
+            android:title="@string/all_dreams" />
     </group>
     <item
         android:id="@+id/nav_manage_tags"
         android:icon="@drawable/ic_label"
-        android:title="Manage Tags" />
+        android:title="@string/manage_tags" />
     <item
         android:id="@+id/nav_settings"
         android:icon="@drawable/ic_settings"
-        android:title="Settings" />
+        android:title="@string/settings" />
 </menu>

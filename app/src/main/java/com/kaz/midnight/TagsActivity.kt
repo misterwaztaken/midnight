@@ -31,7 +31,7 @@ class TagsActivity : AppCompatActivity() {
         val toolbar: Toolbar = findViewById(R.id.toolbarTags)
         setSupportActionBar(toolbar)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
-        supportActionBar?.title = "Manage Tags"
+        supportActionBar?.title = getString(R.string.manage_tags)
 
         db = AppDatabase.getDatabase(this)
 
@@ -75,8 +75,8 @@ class TagsActivity : AppCompatActivity() {
         val btnCancel = dialogView.findViewById<Button>(R.id.btnCancel)
         val btnConfirm = dialogView.findViewById<Button>(R.id.btnConfirm)
 
-        dialogTitle.text = if (tag == null) "New Tag" else "Edit Tag"
-        btnConfirm.text = if (tag == null) "Create" else "Update"
+        dialogTitle.text = if (tag == null) getString(R.string.new_tag) else getString(R.string.edit_tag)
+        btnConfirm.text = if (tag == null) getString(R.string.create) else getString(R.string.update)
 
         var selectedColor = Color.parseColor(tag?.colorHex ?: Tag.DEFAULT_HEX)
 
@@ -211,15 +211,15 @@ class TagsActivity : AppCompatActivity() {
 
     private fun confirmDelete(tag: Tag) {
         val dialog = AlertDialog.Builder(this)
-            .setTitle("Delete Tag?")
-            .setMessage("Remove '${tag.name}'? This won't delete your dreams.")
-            .setPositiveButton("Delete") { _, _ ->
+            .setTitle(R.string.delete_tag_title)
+            .setMessage(getString(R.string.delete_tag_message, tag.name))
+            .setPositiveButton(R.string.delete) { _, _ ->
                 Thread {
                     db.dreamDao().deleteTag(tag)
                     loadTags()
                 }.start()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.cancel, null)
             .create()
 
         dialog.window?.setBackgroundDrawableResource(R.drawable.rounded_dialog_bg)

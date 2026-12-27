@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Filter Dreams"
+        android:text="@string/filter_dreams_title"
         android:textSize="20sp"
         android:textStyle="bold"
         android:layout_marginBottom="16dp"/>
@@ -18,7 +18,7 @@
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Tags:"
+        android:text="@string/filter_tags_label"
         android:alpha="0.7" />
 
     <com.google.android.material.chip.ChipGroup
@@ -45,7 +45,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Only show favorites:"
+            android:text="@string/filter_favorites_only"
             android:textSize="16sp" />
 
         <com.google.android.material.checkbox.MaterialCheckBox
@@ -59,7 +59,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Set Filter"
+        android:text="@string/set_filter"
         app:cornerRadius="8dp" />
 
 </LinearLayout>

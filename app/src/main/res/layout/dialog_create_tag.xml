@@ -10,7 +10,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:id="@+id/dialogTitle"
-        android:text="New Tag"
+        android:text="@string/new_tag"
         android:textColor="?attr/colorOnSurface"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -20,7 +20,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="8dp"
-        android:text="Tag Name"
+        android:text="@string/tag_name"
         android:textColor="@color/tag_default"
         android:textSize="14sp" />
 
@@ -28,7 +28,7 @@
         android:id="@+id/editTagName"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="e.g. Lucid, Nightmare"
+        android:hint="@string/tag_name_hint"
         android:textColor="?attr/colorOnSurface"
         android:textColorHint="?android:attr/textColorHint"
         android:backgroundTint="@color/tag_default"
@@ -37,7 +37,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Tag Color"
+        android:text="@string/tag_color"
         android:textColor="@color/tag_default"
         android:textSize="14sp"
         android:layout_marginTop="24dp"
@@ -73,7 +73,7 @@
             android:id="@+id/btnPickColor"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Pick"
+            android:text="@string/pick"
             android:textAllCaps="false"
             style="@style/Widget.Material3.Button.TonalButton" />
 
@@ -88,7 +88,7 @@
             android:id="@+id/btnCancel"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Cancel"
+            android:text="@string/cancel"
             android:textAllCaps="false"
             style="@style/Widget.Material3.Button.TextButton" />
 
@@ -101,7 +101,7 @@
             android:id="@+id/btnConfirm"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Create"
+            android:text="@string/create"
             android:textAllCaps="false"
             style="@style/Widget.Material3.Button.TonalButton" />
 

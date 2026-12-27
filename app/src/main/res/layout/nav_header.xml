@@ -11,7 +11,7 @@
     <ImageView
         android:layout_width="64dp"
         android:layout_height="64dp"
-        android:contentDescription="App Icon"
+        android:contentDescription="@string/app_icon"
         android:src="@drawable/ic_launcher_foreground"
         android:tint="@color/nav_header_moon" />
 

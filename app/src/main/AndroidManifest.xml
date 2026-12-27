@@ -26,28 +26,28 @@
         <activity
             android:name=".SettingsActivity"
             android:exported="false"
-            android:label="Settings" />
+            android:label="@string/settings" />
 
         <activity
             android:name=".AboutActivity"
             android:exported="false"
-            android:label="About Midnight" />
+            android:label="@string/about_midnight" />
 
         <activity
             android:name=".EditDreamActivity"
             android:exported="false"
-            android:label="Dream Editor"
+            android:label="@string/dream_editor"
             android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".TagsActivity"
             android:exported="false"
-            android:label="Manage Tags" />
+            android:label="@string/manage_tags" />
 
         <activity
             android:name=".ExportActivity"
             android:exported="false"
-            android:label="Export &amp; Backup" />
+            android:label="@string/export_and_backup" />
 
     </application>
 

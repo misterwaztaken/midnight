@@ -35,7 +35,7 @@ class DreamAdapter(
 
         holder.contentText.text = dream.content
         holder.dateText.text = dream.creationDate
-        holder.modifiedText.text = "Last edited: ${dream.lastModified}"
+        holder.modifiedText.text = holder.itemView.context.getString(R.string.last_edited, dream.lastModified)
 
         // favorite star
         holder.favoriteStar.visibility = if (dream.isFavorite) View.VISIBLE else View.GONE

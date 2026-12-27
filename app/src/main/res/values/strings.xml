@@ -1,5 +1,118 @@
 <resources>
+    <!-- App / general -->
     <string name="app_name">Midnight</string>
+    <string name="version_format">v%1$s</string>
+    <string name="app_icon">App Icon</string>
     <string name="navigation_drawer_open">Open</string>
     <string name="navigation_drawer_close">Close</string>
+    <string name="search">Search</string>
+    <string name="filter">Filter</string>
+    <string name="settings">Settings</string>
+    <string name="save">Save</string>
+    <string name="discard">Discard</string>
+    <string name="cancel">Cancel</string>
+    <string name="delete">Delete</string>
+
+    <!-- Main screen -->
+    <string name="empty_state">You haven\'t written any dreams yet,\nbut when you do, they will appear here</string>
+    <string name="add_new_dream">Add New Dream</string>
+    <string name="all_dreams">All Dreams</string>
+    <string name="manage_tags">Manage Tags</string>
+
+    <!-- Filter dialog -->
+    <string name="filter_dreams_title">Filter Dreams</string>
+    <string name="filter_tags_label">Tags:</string>
+    <string name="filter_favorites_only">Only show favorites:</string>
+    <string name="set_filter">Set Filter</string>
+
+    <!-- Dream editor -->
+    <string name="dream_editor">Dream Editor</string>
+    <string name="header_new_dream">NEW DREAM</string>
+    <string name="header_edit_dream">EDIT DREAM</string>
+    <string name="dream_content_hint">What happened in the moonlight?...</string>
+    <string name="tags_hint">Tags (comma separated)</string>
+    <string name="save_to_journal">SAVE TO JOURNAL</string>
+    <string name="unsaved_changes_title">Unsaved Changes</string>
+    <string name="unsaved_changes_message">Save your changes before leaving?</string>
+    <string name="new_entry_no_history">New entry: No history yet.</string>
+    <string name="content_cannot_be_empty">Content cannot be empty</string>
+    <string name="delete_dream_title">Delete Dream?</string>
+    <string name="delete_dream_message">This cannot be undone.</string>
+    <string name="last_edited">Last edited: %1$s</string>
+
+    <!-- Dream info -->
+    <string name="dream_info_created">FIRST CREATED</string>
+    <string name="dream_info_modified">LAST MODIFIED</string>
+    <string name="dream_info_stats">STATS</string>
+    <string name="not_saved_yet">Not saved yet</string>
+    <string name="no_modifications">No modifications</string>
+    <string name="dream_stats_format">%1$s  |  %2$s</string>
+    <plurals name="word_count">
+        <item quantity="one">%d word</item>
+        <item quantity="other">%d words</item>
+    </plurals>
+    <plurals name="character_count">
+        <item quantity="one">%d character</item>
+        <item quantity="other">%d characters</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="data_backup_header">Data &amp; Backup</string>
+    <string name="import_dreams">Import Dreams (.json)</string>
+    <string name="export_all_dreams">Export All Dreams</string>
+    <string name="appearance_header">Appearance</string>
+    <string name="app_theme_hint">App Theme</string>
+    <string name="about_midnight">About Midnight</string>
+    <string name="search_settings">Search Settings</string>
+    <string name="search_settings_hint">Search settings...</string>
+    <string name="settings_search_keywords_data">import export data backup json restore dreams</string>
+    <string name="settings_search_keywords_appearance">theme appearance light dark system style</string>
+    <string name="settings_search_keywords_about">about midnight version kaz info credits</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_system_default">System Default</string>
+    <string name="import_result_format">Imported %1$s (%2$s)</string>
+    <string name="import_failed">Import failed: Check file format</string>
+    <plurals name="imported_dreams_count">
+        <item quantity="one">%d dream</item>
+        <item quantity="other">%d dreams</item>
+    </plurals>
+    <plurals name="duplicates_skipped_count">
+        <item quantity="one">%d duplicate skipped</item>
+        <item quantity="other">%d duplicates skipped</item>
+    </plurals>
+
+    <!-- Export -->
+    <string name="export_and_backup">Export &amp; Backup</string>
+    <string name="select_format">Select Format</string>
+    <string name="format_json">JSON (.json)</string>
+    <string name="format_plain_text">Plain Text (.txt)</string>
+    <string name="export_json_hint">Use JSON to export your dreams in a format that Midnight can read to re-import.</string>
+    <string name="export_txt_hint">Plain Text is for reading only. Midnight cannot re-import this format.</string>
+    <string name="export_now">Export Now</string>
+    <string name="export_successful">Export Successful!</string>
+    <string name="export_failed">Export Failed: %1$s</string>
+
+    <!-- Tags -->
+    <string name="new_tag">New Tag</string>
+    <string name="edit_tag">Edit Tag</string>
+    <string name="tag_name">Tag Name</string>
+    <string name="tag_name_hint">e.g. Lucid, Nightmare</string>
+    <string name="tag_color">Tag Color</string>
+    <string name="pick">Pick</string>
+    <string name="create">Create</string>
+    <string name="update">Update</string>
+    <string name="delete_tag_title">Delete Tag?</string>
+    <string name="delete_tag_message">Remove \'%1$s\'? This won\'t delete your dreams.</string>
+    <string name="pick_color_title">Pick Color</string>
+    <string name="color_hex">Hex</string>
+    <string name="color_red">R</string>
+    <string name="color_green">G</string>
+    <string name="color_blue">B</string>
+    <string name="apply">Apply</string>
+
+    <!-- About -->
+    <string name="about_description">Midnight is a dream journal app for Android designed to be straightforward, easy to use, and without any purchases or ads.\n\nIt is and will remain free, and fully open source.</string>
+    <string name="made_with_love">Made with ❤ by Kaz</string>
+    <string name="view_on_github">View on GitHub</string>
 </resources>

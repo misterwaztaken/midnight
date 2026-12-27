@@ -32,7 +32,7 @@ class AboutActivity : AppCompatActivity() {
         }
 
         val version = packageManager.getPackageInfo(packageName, 0).versionName
-        findViewById<TextView>(R.id.txtVersion).text = "v$version"
+        findViewById<TextView>(R.id.txtVersion).text = getString(R.string.version_format, version)
 
         findViewById<TextView>(R.id.txtGitHub).setOnClickListener {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/misterwaztaken/midnight")))

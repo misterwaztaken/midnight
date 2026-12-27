@@ -44,7 +44,7 @@ class EditDreamActivity : AppCompatActivity() {
 
         // load dream data if we're editing an existing one
         if (dreamId != -1) {
-            header.text = "EDIT DREAM"
+            header.text = getString(R.string.header_edit_dream)
             Thread {
                 currentDream = db.dreamDao().getById(dreamId)
                 val tagsForDream = db.dreamDao().getTagsForDream(dreamId)
@@ -73,11 +73,11 @@ class EditDreamActivity : AppCompatActivity() {
                     finish()
                 } else {
                     AlertDialog.Builder(this@EditDreamActivity)
-                        .setTitle("Unsaved Changes")
-                        .setMessage("Save your changes before leaving?")
-                        .setPositiveButton("Save") { _, _ -> updateBtn.performClick() }
-                        .setNegativeButton("Discard") { _, _ -> finish() }
-                        .setNeutralButton("Cancel", null)
+                        .setTitle(R.string.unsaved_changes_title)
+                        .setMessage(R.string.unsaved_changes_message)
+                        .setPositiveButton(getString(R.string.save)) { _, _ -> updateBtn.performClick() }
+                        .setNegativeButton(getString(R.string.discard)) { _, _ -> finish() }
+                        .setNeutralButton(getString(R.string.cancel), null)
                         .show()
                 }
             }
@@ -86,7 +86,7 @@ class EditDreamActivity : AppCompatActivity() {
         // dream info button
         btnInfo.setOnClickListener {
             if (dreamId == -1) {
-                Toast.makeText(this, "New entry: No history yet.", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.new_entry_no_history, Toast.LENGTH_SHORT).show()
             } else {
                 showDreamInfoDialog()
             }
@@ -103,7 +103,7 @@ class EditDreamActivity : AppCompatActivity() {
         updateBtn.setOnClickListener {
             val content = input.text.toString().trim()
             if (content.isEmpty()) {
-                Toast.makeText(this, "Content cannot be empty", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, R.string.content_cannot_be_empty, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
@@ -159,15 +159,15 @@ class EditDreamActivity : AppCompatActivity() {
 
     private fun confirmDelete() {
         AlertDialog.Builder(this)
-            .setTitle("Delete Dream?")
-            .setMessage("This cannot be undone.")
-            .setPositiveButton("Delete") { _, _ ->
+            .setTitle(R.string.delete_dream_title)
+            .setMessage(R.string.delete_dream_message)
+            .setPositiveButton(R.string.delete) { _, _ ->
                 Thread {
                     db.dreamDao().deleteById(dreamId)
                     runOnUiThread { finish() }
                 }.start()
             }
-            .setNegativeButton("Cancel", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
@@ -189,11 +189,13 @@ class EditDreamActivity : AppCompatActivity() {
         val wordCount = if (currentText.isEmpty()) 0 else currentText.split("\\s+".toRegex()).size
 
         // fill in the dialog text
-        txtCreated.text = currentDream?.creationDate ?: "Not saved yet"
-        txtModified.text = currentDream?.lastModified ?: "No modifications"
+        txtCreated.text = currentDream?.creationDate ?: getString(R.string.not_saved_yet)
+        txtModified.text = currentDream?.lastModified ?: getString(R.string.no_modifications)
 
         // show the stats
-        txtStats?.text = "$wordCount words  |  $charCount characters"
+        val wordsText = resources.getQuantityString(R.plurals.word_count, wordCount, wordCount)
+        val charsText = resources.getQuantityString(R.plurals.character_count, charCount, charCount)
+        txtStats?.text = getString(R.string.dream_stats_format, wordsText, charsText)
 
         dialog.setContentView(view)
         dialog.show()

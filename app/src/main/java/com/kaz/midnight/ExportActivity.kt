@@ -38,15 +38,18 @@ class ExportActivity : AppCompatActivity() {
         val btnConfirm = findViewById<Button>(R.id.btnConfirmExport)
 
         // format dropdown
-        val formats = arrayOf("JSON (.json)", "Plain Text (.txt)")
+        val formats = arrayOf(
+            getString(R.string.format_json),
+            getString(R.string.format_plain_text)
+        )
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, formats)
         formatSelector.setAdapter(adapter)
 
         formatSelector.setOnItemClickListener { _, _, position, _ ->
             selectedFormat = if (position == 0) "JSON" else "TXT"
             formatHint.text = when (selectedFormat) {
-                "JSON" -> "Use JSON to export your dreams in a format that Midnight can read to re-import."
-                else -> "Plain Text is for reading only. Midnight cannot re-import this format."
+                "JSON" -> getString(R.string.export_json_hint)
+                else -> getString(R.string.export_txt_hint)
             }
         }
 
@@ -97,9 +100,9 @@ class ExportActivity : AppCompatActivity() {
                         writer.write(content)
                     }
                 }
-                runOnUiThread { Toast.makeText(this, "Export Successful!", Toast.LENGTH_SHORT).show() }
+                runOnUiThread { Toast.makeText(this, R.string.export_successful, Toast.LENGTH_SHORT).show() }
             } catch (e: Exception) {
-                runOnUiThread { Toast.makeText(this, "Export Failed: ${e.message}", Toast.LENGTH_LONG).show() }
+                runOnUiThread { Toast.makeText(this, getString(R.string.export_failed, e.message ?: ""), Toast.LENGTH_LONG).show() }
             }
         }.start()
     }
