@@ -72,7 +72,7 @@
     <string name="search_settings">Rechercher dans les paramètres</string>
     <string name="search_settings_hint">Rechercher un paramètre…</string>
     <string name="settings_search_keywords_data">importer exporter données sauvegarde json restaurer rêves</string>
-    <string name="settings_search_keywords_appearance">thème apparence clair sombre système style</string>
+    <string name="settings_search_keywords_appearance">thème apparence clair sombre système style langue</string>
     <string name="settings_search_keywords_about">à propos midnight version kaz informations crédits</string>
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>

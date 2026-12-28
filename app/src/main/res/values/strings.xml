@@ -71,7 +71,7 @@
     <string name="search_settings">Search Settings</string>
     <string name="search_settings_hint">Search settings...</string>
     <string name="settings_search_keywords_data">import export data backup json restore dreams</string>
-    <string name="settings_search_keywords_appearance">theme appearance light dark system style</string>
+    <string name="settings_search_keywords_appearance">theme appearance light dark system style language</string>
     <string name="settings_search_keywords_about">about midnight version kaz info credits</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
