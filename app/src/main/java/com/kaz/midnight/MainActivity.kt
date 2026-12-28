@@ -226,6 +226,9 @@ class MainActivity : AppCompatActivity() {
                 dream.tags = db.dreamDao().getTagsForDream(dream.id)
             }
 
+            // distinguish "no dreams at all" from "nothing matches the search/filters"
+            val hasAnyDreams = results.isNotEmpty() || db.dreamDao().countDreams() > 0
+
             // update the list on screen
             runOnUiThread {
                 if (generation != refreshGeneration.get()) return@runOnUiThread
@@ -236,6 +239,11 @@ class MainActivity : AppCompatActivity() {
                 val rv = findViewById<RecyclerView>(R.id.recyclerViewDreams)
                 adapter.updateList(results)
                 rv.visibility = if (isEmpty) View.GONE else View.VISIBLE
+                if (isEmpty) {
+                    emptyState.setText(
+                        if (hasAnyDreams) R.string.empty_state_no_matches else R.string.empty_state
+                    )
+                }
                 emptyState.visibility = if (isEmpty) View.VISIBLE else View.GONE
             }
         }.start()

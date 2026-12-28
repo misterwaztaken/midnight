@@ -22,6 +22,7 @@
 
     <!-- Main screen -->
     <string name="empty_state">Vous n\'avez pas encore écrit de rêves,\nmais quand vous le ferez, ils apparaîtront ici</string>
+    <string name="empty_state_no_matches">Aucun rêve ne correspond à votre recherche ou à vos filtres</string>
     <string name="add_new_dream">Ajouter un rêve</string>
     <string name="all_dreams">Tous les rêves</string>
     <string name="manage_tags">Gérer les étiquettes</string>

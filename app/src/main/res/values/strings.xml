@@ -21,6 +21,7 @@
 
     <!-- Main screen -->
     <string name="empty_state">You haven\'t written any dreams yet,\nbut when you do, they will appear here</string>
+    <string name="empty_state_no_matches">No dreams match your search or filters</string>
     <string name="add_new_dream">Add New Dream</string>
     <string name="all_dreams">All Dreams</string>
     <string name="manage_tags">Manage Tags</string>

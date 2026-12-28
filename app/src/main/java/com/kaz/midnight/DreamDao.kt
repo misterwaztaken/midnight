@@ -9,6 +9,9 @@ interface DreamDao {
     @Query("SELECT * FROM dreams ORDER BY id DESC")
     fun getAll(): List<Dream>
 
+    @Query("SELECT COUNT(*) FROM dreams")
+    fun countDreams(): Int
+
     @Query("SELECT * FROM dreams WHERE id = :id")
     fun getById(id: Int): Dream?
 

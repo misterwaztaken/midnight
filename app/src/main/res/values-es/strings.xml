@@ -22,6 +22,7 @@
 
     <!-- Main screen -->
     <string name="empty_state">Aún no has escrito ningún sueño,\ncuando lo hagas, aparecerán aquí</string>
+    <string name="empty_state_no_matches">Ningún sueño coincide con tu búsqueda o filtros</string>
     <string name="add_new_dream">Añadir sueño</string>
     <string name="all_dreams">Todos los sueños</string>
     <string name="manage_tags">Gestionar etiquetas</string>
