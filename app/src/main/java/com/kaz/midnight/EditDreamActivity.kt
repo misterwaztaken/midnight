@@ -18,6 +18,7 @@ class EditDreamActivity : AppCompatActivity() {
     private var originalFavorite: Boolean = false
     private var originalTags: Set<String> = emptySet()
     private var isSaving = false
+    private var isLoaded = false
 
     private fun parseTagNames(raw: String): List<String> =
         raw.split(",")
@@ -41,6 +42,33 @@ class EditDreamActivity : AppCompatActivity() {
         val btnInfo = findViewById<ImageButton>(R.id.btnDreamInfo)
         val btnDelete = findViewById<ImageButton>(R.id.btnDeleteDream)
 
+        fun setEditingEnabled(enabled: Boolean) {
+            input.isEnabled = enabled
+            tagInput.isEnabled = enabled
+            checkFavorite.isEnabled = enabled
+            updateBtn.isEnabled = enabled
+            btnInfo.isEnabled = enabled
+            btnDelete.isEnabled = enabled
+        }
+
+        if (savedInstanceState != null) {
+            originalContent = savedInstanceState.getString(KEY_ORIGINAL_CONTENT, "")
+            originalFavorite = savedInstanceState.getBoolean(KEY_ORIGINAL_FAVORITE, false)
+            originalTags = savedInstanceState.getStringArrayList(KEY_ORIGINAL_TAGS)?.toSet() ?: emptySet()
+            isLoaded = savedInstanceState.getBoolean(KEY_LOADED, false)
+            val creationDate = savedInstanceState.getString(KEY_CREATION_DATE)
+            val lastModified = savedInstanceState.getString(KEY_LAST_MODIFIED)
+            if (dreamId != -1 && creationDate != null && lastModified != null) {
+                currentDream = Dream(
+                    id = dreamId,
+                    content = originalContent,
+                    creationDate = creationDate,
+                    lastModified = lastModified,
+                    isFavorite = savedInstanceState.getBoolean(KEY_CURRENT_FAVORITE, false)
+                )
+            }
+        }
+
         // tag autocomplete setup
         Thread {
             val tagNames = db.dreamDao().getAllTags().map { it.name }
@@ -54,24 +82,33 @@ class EditDreamActivity : AppCompatActivity() {
         // load dream data if we're editing an existing one
         if (dreamId != -1) {
             header.text = getString(R.string.header_edit_dream)
-            Thread {
-                currentDream = db.dreamDao().getById(dreamId)
-                val tagsForDream = db.dreamDao().getTagsForDream(dreamId)
+            if (!isLoaded) {
+                setEditingEnabled(false)
+                Thread {
+                    val loadedDream = db.dreamDao().getById(dreamId)
+                    val tagsForDream = db.dreamDao().getTagsForDream(dreamId)
 
-                runOnUiThread {
-                    currentDream?.let {
-                        originalContent = it.content // save original for comparison
-                        originalFavorite = it.isFavorite
-                        input.setText(it.content)
-                        checkFavorite.isChecked = it.isFavorite
+                    runOnUiThread {
+                        if (isFinishing || isDestroyed) return@runOnUiThread
+                        if (loadedDream == null) {
+                            finish()
+                            return@runOnUiThread
+                        }
+                        currentDream = loadedDream
+                        originalContent = loadedDream.content // save original for comparison
+                        originalFavorite = loadedDream.isFavorite
+                        originalTags = tagsForDream.map { it.name }.toSet()
+                        input.setText(loadedDream.content)
+                        checkFavorite.isChecked = loadedDream.isFavorite
+                        val existingTagsString = tagsForDream.joinToString(", ") { it.name }
+                        if (existingTagsString.isNotEmpty()) {
+                            tagInput.setText("$existingTagsString, ")
+                        }
+                        isLoaded = true
+                        setEditingEnabled(true)
                     }
-                    originalTags = tagsForDream.map { it.name }.toSet()
-                    val existingTagsString = tagsForDream.joinToString(", ") { it.name }
-                    if (existingTagsString.isNotEmpty()) {
-                        tagInput.setText("$existingTagsString, ")
-                    }
-                }
-            }.start()
+                }.start()
+            }
         }
 
         // warn user if they try to leave with unsaved changes
@@ -118,6 +155,7 @@ class EditDreamActivity : AppCompatActivity() {
         // save/update dream
         updateBtn.setOnClickListener {
             if (isSaving) return@setOnClickListener
+            if (dreamId != -1 && !isLoaded) return@setOnClickListener
 
             val content = input.text.toString().trim()
             if (content.isEmpty()) {
@@ -183,6 +221,19 @@ class EditDreamActivity : AppCompatActivity() {
         }
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_ORIGINAL_CONTENT, originalContent)
+        outState.putBoolean(KEY_ORIGINAL_FAVORITE, originalFavorite)
+        outState.putStringArrayList(KEY_ORIGINAL_TAGS, ArrayList(originalTags))
+        outState.putBoolean(KEY_LOADED, isLoaded)
+        currentDream?.let {
+            outState.putString(KEY_CREATION_DATE, it.creationDate)
+            outState.putString(KEY_LAST_MODIFIED, it.lastModified)
+            outState.putBoolean(KEY_CURRENT_FAVORITE, it.isFavorite)
+        }
+    }
+
     private fun confirmDelete() {
         AlertDialog.Builder(this)
             .setTitle(R.string.delete_dream_title)
@@ -228,6 +279,16 @@ class EditDreamActivity : AppCompatActivity() {
 
         dialog.setContentView(view)
         dialog.show()
+    }
+
+    companion object {
+        private const val KEY_ORIGINAL_CONTENT = "original_content"
+        private const val KEY_ORIGINAL_FAVORITE = "original_favorite"
+        private const val KEY_ORIGINAL_TAGS = "original_tags"
+        private const val KEY_LOADED = "loaded"
+        private const val KEY_CREATION_DATE = "creation_date"
+        private const val KEY_LAST_MODIFIED = "last_modified"
+        private const val KEY_CURRENT_FAVORITE = "current_favorite"
     }
 
 }
