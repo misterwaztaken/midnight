@@ -17,6 +17,7 @@ class EditDreamActivity : AppCompatActivity() {
     private var originalContent: String = "" // track if user changed anything
     private var originalFavorite: Boolean = false
     private var originalTags: Set<String> = emptySet()
+    private var isSaving = false
 
     private fun parseTagNames(raw: String): List<String> =
         raw.split(",")
@@ -116,40 +117,50 @@ class EditDreamActivity : AppCompatActivity() {
 
         // save/update dream
         updateBtn.setOnClickListener {
+            if (isSaving) return@setOnClickListener
+
             val content = input.text.toString().trim()
             if (content.isEmpty()) {
                 Toast.makeText(this, R.string.content_cannot_be_empty, Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
             }
 
+            isSaving = true
+            updateBtn.isEnabled = false
+
             val isCurrentlyFavorite = checkFavorite.isChecked
             val rawTags = tagInput.text?.toString() ?: ""
             val enteredTagNames = parseTagNames(rawTags)
+            val editingExisting = dreamId != -1
+            val existingDream = currentDream
 
             Thread {
                 val formatter = SimpleDateFormat("MMM dd, yyyy | hh:mm a", Locale.getDefault())
                 val now = formatter.format(Date())
 
                 // match these to dream.kt: id, content, creationDate, lastModified, isFavorite
-                if (dreamId == -1) {
+                val targetDreamId: Int
+                if (!editingExisting) {
                     val newDream = Dream(
                         content = content,
                         creationDate = now,
                         lastModified = now,
                         isFavorite = isCurrentlyFavorite
                     )
-                    dreamId = db.dreamDao().insert(newDream).toInt()
+                    targetDreamId = db.dreamDao().insert(newDream).toInt()
+                    dreamId = targetDreamId
                 } else {
+                    targetDreamId = dreamId
                     val updatedDream = Dream(
-                        id = dreamId,
+                        id = targetDreamId,
                         content = content,
-                        creationDate = currentDream?.creationDate ?: now,
+                        creationDate = existingDream?.creationDate ?: now,
                         lastModified = now,
                         isFavorite = isCurrentlyFavorite
                     )
                     db.dreamDao().update(updatedDream)
                     // remove old tag links first
-                    db.dreamDao().deleteTagsForDream(dreamId)
+                    db.dreamDao().deleteTagsForDream(targetDreamId)
                 }
 
                 // save the tags
@@ -159,7 +170,7 @@ class EditDreamActivity : AppCompatActivity() {
                         val newTagId = db.dreamDao().insertTag(Tag(name = name, colorHex = Tag.AUTO_HEX)).toInt()
                         tagObj = Tag(id = newTagId, name = name, colorHex = Tag.AUTO_HEX)
                     }
-                    db.dreamDao().insertDreamTagCrossRef(DreamTagCrossRef(dreamId, tagObj.id))
+                    db.dreamDao().insertDreamTagCrossRef(DreamTagCrossRef(targetDreamId, tagObj.id))
                 }
 
                 runOnUiThread {
