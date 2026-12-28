@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import com.google.gson.Gson
 import java.io.BufferedWriter
+import java.io.IOException
 import java.io.OutputStreamWriter
 
 class ExportActivity : AppCompatActivity() {
@@ -18,8 +19,12 @@ class ExportActivity : AppCompatActivity() {
     private var selectedFormat = "JSON"
 
     // file picker to save export
-    private val createFileLauncher = registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
-        uri?.let { saveFileToUri(it) }
+    private val createFileLauncher = registerForActivityResult(
+        ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        if (result.resultCode == RESULT_OK) {
+            result.data?.data?.let { uri -> saveFileToUri(uri, selectedFormat) }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,6 +32,10 @@ class ExportActivity : AppCompatActivity() {
         setContentView(R.layout.activity_export)
 
         db = AppDatabase.getDatabase(this)
+
+        if (savedInstanceState != null) {
+            selectedFormat = savedInstanceState.getString(KEY_SELECTED_FORMAT, "JSON") ?: "JSON"
+        }
 
         val toolbar = findViewById<Toolbar>(R.id.exportToolbar)
         setSupportActionBar(toolbar)
@@ -45,12 +54,22 @@ class ExportActivity : AppCompatActivity() {
         val adapter = ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, formats)
         formatSelector.setAdapter(adapter)
 
-        formatSelector.setOnItemClickListener { _, _, position, _ ->
-            selectedFormat = if (position == 0) "JSON" else "TXT"
+        fun updateFormatHint() {
             formatHint.text = when (selectedFormat) {
                 "JSON" -> getString(R.string.export_json_hint)
                 else -> getString(R.string.export_txt_hint)
             }
+        }
+
+        formatSelector.setText(
+            if (selectedFormat == "JSON") getString(R.string.format_json) else getString(R.string.format_plain_text),
+            false
+        )
+        updateFormatHint()
+
+        formatSelector.setOnItemClickListener { _, _, position, _ ->
+            selectedFormat = if (position == 0) "JSON" else "TXT"
+            updateFormatHint()
         }
 
         btnConfirm.setOnClickListener {
@@ -64,27 +83,23 @@ class ExportActivity : AppCompatActivity() {
                 type = mimeType
                 putExtra(Intent.EXTRA_TITLE, fileName)
             }
-            startActivityForResult(intent, 101)
+            createFileLauncher.launch(intent)
         }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SELECTED_FORMAT, selectedFormat)
     }
 
     // write the data to the picked file
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == 101 && resultCode == RESULT_OK) {
-            data?.data?.let { uri ->
-                saveFileToUri(uri)
-            }
-        }
-    }
-
-    private fun saveFileToUri(uri: Uri) {
+    private fun saveFileToUri(uri: Uri, format: String) {
         Thread {
             val dreams = db.dreamDao().getAllSync()
             val tags = db.dreamDao().getAllTags()
             val crossRefs = db.dreamDao().getAllCrossRefs()
 
-            val content = if (selectedFormat == "JSON") {
+            val content = if (format == "JSON") {
                 Gson().toJson(ExportData(dreams, tags, crossRefs))
             } else {
                 buildString {
@@ -95,15 +110,29 @@ class ExportActivity : AppCompatActivity() {
             }
 
             try {
-                contentResolver.openOutputStream(uri)?.use { outputStream ->
-                    BufferedWriter(OutputStreamWriter(outputStream)).use { writer ->
+                val outputStream = contentResolver.openOutputStream(uri)
+                    ?: throw IOException(getString(R.string.export_open_failed))
+                outputStream.use { stream ->
+                    BufferedWriter(OutputStreamWriter(stream)).use { writer ->
                         writer.write(content)
                     }
                 }
-                runOnUiThread { Toast.makeText(this, R.string.export_successful, Toast.LENGTH_SHORT).show() }
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed) {
+                        Toast.makeText(this, R.string.export_successful, Toast.LENGTH_SHORT).show()
+                    }
+                }
             } catch (e: Exception) {
-                runOnUiThread { Toast.makeText(this, getString(R.string.export_failed, e.message ?: ""), Toast.LENGTH_LONG).show() }
+                runOnUiThread {
+                    if (!isFinishing && !isDestroyed) {
+                        Toast.makeText(this, getString(R.string.export_failed, e.message ?: ""), Toast.LENGTH_LONG).show()
+                    }
+                }
             }
         }.start()
+    }
+
+    companion object {
+        private const val KEY_SELECTED_FORMAT = "selected_format"
     }
 }

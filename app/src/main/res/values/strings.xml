@@ -98,6 +98,7 @@
     <string name="export_now">Export Now</string>
     <string name="export_successful">Export Successful!</string>
     <string name="export_failed">Export Failed: %1$s</string>
+    <string name="export_open_failed">Could not create the file</string>
 
     <!-- Tags -->
     <string name="new_tag">New Tag</string>

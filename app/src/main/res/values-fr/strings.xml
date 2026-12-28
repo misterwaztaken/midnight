@@ -99,6 +99,7 @@
     <string name="export_now">Exporter</string>
     <string name="export_successful">Exportation réussie!</string>
     <string name="export_failed">Échec de l\'exportation&#160;: %1$s</string>
+    <string name="export_open_failed">Impossible de créer le fichier</string>
 
     <!-- Tags -->
     <string name="new_tag">Nouvelle étiquette</string>
