@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import com.google.android.material.textfield.TextInputLayout
 
 class SettingsActivity : AppCompatActivity() {
@@ -139,7 +140,7 @@ class SettingsActivity : AppCompatActivity() {
             getString(R.string.theme_system_default)
         )
 
-        // custom adapter so the dropdown doesnt filter out options
+        // custom adapter so the dropdown doesn't filter out options
         val adapter = object : ArrayAdapter<String>(this, android.R.layout.simple_dropdown_item_1line, themes) {
             override fun getFilter(): Filter {
                 return object : Filter() {
@@ -188,6 +189,32 @@ class SettingsActivity : AppCompatActivity() {
                 themeSelector.setText(selectedTheme, false)
             }
         }
+
+        // language stuffs
+        val languages = listOf(
+            "English" to "en",
+            "Français" to "fr",
+            "Español" to "es"
+        )
+        val languageBox = findViewById<AutoCompleteTextView>(R.id.languageSelector)
+        languageBox.setAdapter(
+            ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, languages.map { it.first })
+        )
+
+        val currentCode = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        val currentLanguage = languages.find { currentCode.startsWith(it.second) } ?: languages[0]
+        languageBox.setText(currentLanguage.first, false)
+
+        languageBox.setOnClickListener {
+            languageBox.showDropDown()
+        }
+
+        languageBox.setOnItemClickListener { _, _, position, _ ->
+            AppCompatDelegate.setApplicationLocales(
+                LocaleListCompat.forLanguageTags(languages[position].second)
+            )
+        }
+
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
