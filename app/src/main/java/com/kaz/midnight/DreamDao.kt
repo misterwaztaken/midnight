@@ -72,6 +72,7 @@ interface DreamDao {
         SELECT dreams.* FROM dreams 
         INNER JOIN DreamTagCrossRef ON dreams.id = DreamTagCrossRef.dreamId 
         WHERE DreamTagCrossRef.tagId IN (:tagIds)
+        ORDER BY dreams.id DESC
     """)
     fun getDreamsByTags(tagIds: List<Int>): List<Dream>
 
