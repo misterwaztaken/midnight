@@ -189,7 +189,10 @@ class EditDreamActivity : AppCompatActivity() {
             .setMessage(R.string.delete_dream_message)
             .setPositiveButton(R.string.delete) { _, _ ->
                 Thread {
-                    db.dreamDao().deleteById(dreamId)
+                    db.runInTransaction {
+                        db.dreamDao().deleteTagsForDream(dreamId)
+                        db.dreamDao().deleteById(dreamId)
+                    }
                     runOnUiThread { finish() }
                 }.start()
             }

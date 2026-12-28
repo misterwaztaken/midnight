@@ -56,6 +56,9 @@ interface DreamDao {
     @Query("DELETE FROM DreamTagCrossRef WHERE dreamId = :dreamId")
     fun deleteTagsForDream(dreamId: Int)
 
+    @Query("DELETE FROM DreamTagCrossRef WHERE tagId = :tagId")
+    fun deleteDreamsForTag(tagId: Int)
+
     @Transaction
     @Query("SELECT tags.* FROM tags JOIN DreamTagCrossRef ON tags.id = DreamTagCrossRef.tagId WHERE dreamId = :dreamId")
     fun getTagsForDream(dreamId: Int): List<Tag>

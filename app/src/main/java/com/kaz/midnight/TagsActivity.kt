@@ -221,7 +221,10 @@ class TagsActivity : AppCompatActivity() {
             .setMessage(getString(R.string.delete_tag_message, tag.name))
             .setPositiveButton(R.string.delete) { _, _ ->
                 Thread {
-                    db.dreamDao().deleteTag(tag)
+                    db.runInTransaction {
+                        db.dreamDao().deleteDreamsForTag(tag.id)
+                        db.dreamDao().deleteTag(tag)
+                    }
                     loadTags()
                 }.start()
             }
