@@ -1,10 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="?android:attr/windowBackground"
-    android:orientation="vertical"
-    android:fitsSystemWindows="true">
+    android:fitsSystemWindows="true"
+    android:orientation="vertical">
 
     <androidx.appcompat.widget.Toolbar
         android:id="@+id/settingsToolbar"
@@ -26,49 +27,16 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                android:id="@+id/headerData"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/data_backup_header"
-                android:textColor="@color/secondary"
-                android:textStyle="bold"
-                android:textSize="14sp"
-                android:layout_marginBottom="12dp"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnImportDreams"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:text="@string/import_dreams"
-                android:textColor="?attr/colorOnSurface"
-                app:strokeColor="@color/primary"
-                app:icon="@drawable/ic_download"
-                app:iconTint="?attr/colorOnSurface"/>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnExportData"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="60dp"
-                android:layout_marginTop="8dp"
-                android:text="@string/export_all_dreams"
-                android:textColor="?attr/colorOnSurface"
-                app:strokeColor="@color/primary"
-                app:icon="@drawable/ic_save"
-                app:iconTint="?attr/colorOnSurface"/>
-
+            <!-- General: the section!-->
             <TextView
                 android:id="@+id/headerAppearance"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
                 android:text="@string/appearance_header"
                 android:textColor="@color/secondary"
-                android:textStyle="bold"
                 android:textSize="14sp"
-                android:layout_marginTop="24dp"
-                android:layout_marginBottom="12dp"/>
+                android:textStyle="bold" />
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/languageInputLayout"
@@ -76,15 +44,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:hint="@string/language">
+                android:hint="@string/language"
+                app:boxStrokeColor="@color/box_stroke_primary"
+                app:hintTextColor="?android:attr/textColorSecondary">
 
                 <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/languageSelector"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none"
-                    android:saveEnabled="false" />
-
+                    android:saveEnabled="false"
+                    android:textColor="?attr/colorOnSurface" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <com.google.android.material.textfield.TextInputLayout
@@ -96,26 +66,60 @@
                 app:boxStrokeColor="@color/box_stroke_primary"
                 app:hintTextColor="?android:attr/textColorSecondary">
 
-                <AutoCompleteTextView
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
                     android:id="@+id/themeSelector"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:inputType="none"
-                    android:textColor="?attr/colorOnSurface"
-                    android:backgroundTint="?attr/colorSurfaceVariant"/>
-
+                    android:saveEnabled="false"
+                    android:textColor="?attr/colorOnSurface" />
             </com.google.android.material.textfield.TextInputLayout>
 
+            <!-- Data and backup sections - arch nemesis to General... -->
+            <TextView
+                android:id="@+id/headerData"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="12dp"
+                android:text="@string/data_backup_header"
+                android:textColor="@color/secondary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnImportDreams"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:text="@string/import_dreams"
+                android:textColor="?attr/colorOnSurface"
+                app:icon="@drawable/ic_download"
+                app:iconTint="?attr/colorOnSurface"
+                app:strokeColor="@color/primary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnExportData"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="60dp"
+                android:layout_marginTop="8dp"
+                android:text="@string/export_all_dreams"
+                android:textColor="?attr/colorOnSurface"
+                app:icon="@drawable/ic_save"
+                app:iconTint="?attr/colorOnSurface"
+                app:strokeColor="@color/primary" />
+
+            <!-- ... and the About section, keeper of peace... but it's actually a button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAbout"
                 style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
+                android:layout_marginTop="24dp"
                 android:text="@string/about_midnight"
-                android:textColor="?android:attr/textColorSecondary"/>
+                android:textColor="?android:attr/textColorSecondary" />
 
         </LinearLayout>
-
     </ScrollView>
 </LinearLayout>

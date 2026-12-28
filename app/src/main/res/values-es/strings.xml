@@ -66,7 +66,7 @@
     <string name="data_backup_header">Datos y copia de seguridad</string>
     <string name="import_dreams">Importar sueños (.json)</string>
     <string name="export_all_dreams">Exportar todos los sueños</string>
-    <string name="appearance_header">Apariencia</string>
+    <string name="appearance_header">General</string>
     <string name="app_theme_hint">Tema de la aplicación</string>
     <string name="about_midnight">Acerca de Midnight</string>
     <string name="search_settings">Buscar en ajustes</string>

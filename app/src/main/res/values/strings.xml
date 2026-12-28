@@ -65,7 +65,7 @@
     <string name="data_backup_header">Data &amp; Backup</string>
     <string name="import_dreams">Import Dreams (.json)</string>
     <string name="export_all_dreams">Export All Dreams</string>
-    <string name="appearance_header">Appearance</string>
+    <string name="appearance_header">General</string>
     <string name="app_theme_hint">App Theme</string>
     <string name="about_midnight">About Midnight</string>
     <string name="search_settings">Search Settings</string>
