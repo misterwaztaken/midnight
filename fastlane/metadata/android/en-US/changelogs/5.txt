@@ -1,1 +1,1 @@
-filler text! if you're seeing this on f-droid i messed up and i'm so sorry ;-;
+Midnight now speaks French and Spanish! Added a first-time setup screen, a language picker in Settings and themed icon support.
