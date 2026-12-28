@@ -45,6 +45,13 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        val done = getSharedPreferences("setup", MODE_PRIVATE)
+            .getBoolean("done", false)
+
+        if (!done) {
+            startActivity(Intent(this, SetupActivity::class.java))
+        }
+
         db = AppDatabase.getDatabase(this)
 
         // toolbar + drawer setup

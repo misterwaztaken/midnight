@@ -34,6 +34,12 @@
             android:label="@string/about_midnight" />
 
         <activity
+            android:name=".SetupActivity"
+            android:exported="false"
+            android:label="Setup"
+        />
+
+        <activity
             android:name=".EditDreamActivity"
             android:exported="false"
             android:label="@string/dream_editor"
