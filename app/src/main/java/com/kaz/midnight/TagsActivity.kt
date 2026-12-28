@@ -29,6 +29,10 @@ class TagsActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_tags)
 
+        if (savedInstanceState != null) {
+            currentSearchQuery = savedInstanceState.getString(KEY_SEARCH_QUERY, "") ?: ""
+        }
+
         // toolbar
         val toolbar: Toolbar = findViewById(R.id.toolbarTags)
         setSupportActionBar(toolbar)
@@ -276,6 +280,12 @@ class TagsActivity : AppCompatActivity() {
         val searchItem = menu?.findItem(R.id.action_search)
         val searchView = searchItem?.actionView as androidx.appcompat.widget.SearchView
 
+        // restore any active search without triggering a duplicate refresh
+        searchView.setQuery(currentSearchQuery, false)
+        if (currentSearchQuery.isNotEmpty()) {
+            searchItem?.expandActionView()
+        }
+
         searchView.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
             override fun onQueryTextChange(newText: String?): Boolean {
@@ -287,8 +297,17 @@ class TagsActivity : AppCompatActivity() {
         return true
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SEARCH_QUERY, currentSearchQuery)
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         finish()
         return true
+    }
+
+    companion object {
+        private const val KEY_SEARCH_QUERY = "search_query"
     }
 }
