@@ -17,7 +17,8 @@ class SetupActivity : AppCompatActivity() {
         // language stuffs
         val languages = listOf(
             "English" to "en",
-            "Français" to "fr"
+            "Français" to "fr",
+            "Español" to "es"
         )
         val languageBox = findViewById<AutoCompleteTextView>(R.id.dropdownLanguage)
         languageBox.setAdapter(

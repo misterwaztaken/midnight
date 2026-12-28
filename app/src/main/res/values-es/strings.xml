@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App / general -->
+    <string name="app_name">Midnight</string>
+    <string name="version_format">v%1$s</string>
+    <string name="app_icon">Icono de la aplicación</string>
+    <string name="navigation_drawer_open">Abrir</string>
+    <string name="navigation_drawer_close">Cerrar</string>
+    <string name="search">Buscar</string>
+    <string name="filter">Filtrar</string>
+    <string name="settings">Ajustes</string>
+    <string name="save">Guardar</string>
+    <string name="discard">Descartar</string>
+    <string name="cancel">Cancelar</string>
+    <string name="delete">Eliminar</string>
+
+    <!-- First time setup and stuff -->
+    <string name="welcome_title">Te damos la bienvenida a Midnight</string>
+    <string name="language">Idioma</string>
+    <string name="start">Empezar</string>
+
+    <!-- Main screen -->
+    <string name="empty_state">Aún no has escrito ningún sueño,\ncuando lo hagas, aparecerán aquí</string>
+    <string name="add_new_dream">Añadir sueño</string>
+    <string name="all_dreams">Todos los sueños</string>
+    <string name="manage_tags">Gestionar etiquetas</string>
+
+    <!-- Filter dialog -->
+    <string name="filter_dreams_title">Filtrar sueños</string>
+    <string name="filter_tags_label">Etiquetas:</string>
+    <string name="filter_favorites_only">Mostrar solo favoritos:</string>
+    <string name="set_filter">Aplicar filtro</string>
+
+    <!-- Dream editor -->
+    <string name="dream_editor">Editor de sueños</string>
+    <string name="header_new_dream">NUEVO SUEÑO</string>
+    <string name="header_edit_dream">EDITAR SUEÑO</string>
+    <string name="dream_content_hint">¿Qué pasó a la luz de la luna…?</string>
+    <string name="tags_hint">Etiquetas (separadas por comas)</string>
+    <string name="save_to_journal">GUARDAR EN EL DIARIO</string>
+    <string name="unsaved_changes_title">Cambios sin guardar</string>
+    <string name="unsaved_changes_message">¿Guardar los cambios antes de salir?</string>
+    <string name="new_entry_no_history">Entrada nueva: todavía sin historial.</string>
+    <string name="content_cannot_be_empty">El contenido no puede estar vacío</string>
+    <string name="delete_dream_title">¿Eliminar sueño?</string>
+    <string name="delete_dream_message">Esta acción no se puede deshacer.</string>
+    <string name="last_edited">Última edición: %1$s</string>
+
+    <!-- Dream info -->
+    <string name="dream_info_created">CREADO</string>
+    <string name="dream_info_modified">ÚLTIMA MODIFICACIÓN</string>
+    <string name="dream_info_stats">ESTADÍSTICAS</string>
+    <string name="not_saved_yet">Aún sin guardar</string>
+    <string name="no_modifications">Sin modificaciones</string>
+    <string name="dream_stats_format">%1$s  |  %2$s</string>
+    <plurals name="word_count">
+        <item quantity="one">%d palabra</item>
+        <item quantity="other">%d palabras</item>
+    </plurals>
+    <plurals name="character_count">
+        <item quantity="one">%d carácter</item>
+        <item quantity="other">%d caracteres</item>
+    </plurals>
+
+    <!-- Settings -->
+    <string name="data_backup_header">Datos y copia de seguridad</string>
+    <string name="import_dreams">Importar sueños (.json)</string>
+    <string name="export_all_dreams">Exportar todos los sueños</string>
+    <string name="appearance_header">Apariencia</string>
+    <string name="app_theme_hint">Tema de la aplicación</string>
+    <string name="about_midnight">Acerca de Midnight</string>
+    <string name="search_settings">Buscar en ajustes</string>
+    <string name="search_settings_hint">Buscar un ajuste…</string>
+    <string name="settings_search_keywords_data">importar exportar datos copia de seguridad json restaurar sueños</string>
+    <string name="settings_search_keywords_appearance">tema apariencia claro oscuro sistema estilo idioma</string>
+    <string name="settings_search_keywords_about">acerca de midnight versión kaz información créditos</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Oscuro</string>
+    <string name="theme_system_default">Según el sistema</string>
+    <string name="import_result_format">Importación: %1$s (%2$s)</string>
+    <string name="import_failed">Error al importar: revisa el formato del archivo</string>
+    <plurals name="imported_dreams_count">
+        <item quantity="one">%d sueño</item>
+        <item quantity="other">%d sueños</item>
+    </plurals>
+    <plurals name="duplicates_skipped_count">
+        <item quantity="one">%d duplicado omitido</item>
+        <item quantity="other">%d duplicados omitidos</item>
+    </plurals>
+
+    <!-- Export -->
+    <string name="export_and_backup">Exportar y copia de seguridad</string>
+    <string name="select_format">Elegir formato</string>
+    <string name="format_json">JSON (.json)</string>
+    <string name="format_plain_text">Texto sin formato (.txt)</string>
+    <string name="export_json_hint">Usa JSON para exportar tus sueños en un formato que Midnight puede volver a importar.</string>
+    <string name="export_txt_hint">El texto sin formato es solo para leer. Midnight no puede volver a importarlo.</string>
+    <string name="export_now">Exportar</string>
+    <string name="export_successful">¡Exportación completada!</string>
+    <string name="export_failed">Error al exportar: %1$s</string>
+
+    <!-- Tags -->
+    <string name="new_tag">Nueva etiqueta</string>
+    <string name="edit_tag">Editar etiqueta</string>
+    <string name="tag_name">Nombre de la etiqueta</string>
+    <string name="tag_name_hint">p. ej. Lúcido, Pesadilla</string>
+    <string name="tag_color">Color de la etiqueta</string>
+    <string name="pick">Elegir</string>
+    <string name="create">Crear</string>
+    <string name="update">Actualizar</string>
+    <string name="delete_tag_title">¿Eliminar etiqueta?</string>
+    <string name="delete_tag_message">¿Eliminar \'%1$s\'? Tus sueños no se borrarán.</string>
+    <string name="pick_color_title">Elegir color</string>
+    <string name="color_hex">Hexa</string>
+    <string name="color_red">R</string>
+    <string name="color_green">V</string>
+    <string name="color_blue">A</string>
+    <string name="apply">Aplicar</string>
+
+    <!-- About -->
+    <string name="about_description">Midnight es una aplicación de diario de sueños para Android, pensada para ser sencilla, fácil de usar y sin compras ni anuncios.\n\nEs y seguirá siendo gratuita y de código totalmente abierto.</string>
+    <string name="made_with_love">Hecho con ❤ por Kaz</string>
+    <string name="view_on_github">Ver en GitHub</string>
+</resources>
