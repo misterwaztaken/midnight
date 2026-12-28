@@ -48,7 +48,7 @@ class MainActivity : AppCompatActivity() {
         val done = getSharedPreferences("setup", MODE_PRIVATE)
             .getBoolean("done", false)
 
-        if (!done) {
+        if (!done && savedInstanceState == null) {
             startActivity(Intent(this, SetupActivity::class.java))
         }
 
