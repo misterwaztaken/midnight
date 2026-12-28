@@ -170,50 +170,52 @@ class EditDreamActivity : AppCompatActivity() {
             val rawTags = tagInput.text?.toString() ?: ""
             val enteredTagNames = parseTagNames(rawTags)
             val editingExisting = dreamId != -1
+            val editingDreamId = dreamId
             val existingDream = currentDream
 
             Thread {
                 val formatter = SimpleDateFormat("MMM dd, yyyy | hh:mm a", Locale.getDefault())
                 val now = formatter.format(Date())
 
-                // match these to dream.kt: id, content, creationDate, lastModified, isFavorite
-                val targetDreamId: Int
-                if (!editingExisting) {
-                    val newDream = Dream(
-                        content = content,
-                        creationDate = now,
-                        lastModified = now,
-                        isFavorite = isCurrentlyFavorite
-                    )
-                    targetDreamId = db.dreamDao().insert(newDream).toInt()
-                    dreamId = targetDreamId
-                } else {
-                    targetDreamId = dreamId
-                    val updatedDream = Dream(
-                        id = targetDreamId,
-                        content = content,
-                        creationDate = existingDream?.creationDate ?: now,
-                        lastModified = now,
-                        isFavorite = isCurrentlyFavorite
-                    )
-                    db.dreamDao().update(updatedDream)
-                    // remove old tag links first
-                    db.dreamDao().deleteTagsForDream(targetDreamId)
-                }
-
-                // save the tags (match existing names case-insensitively)
-                val tagsByName = db.dreamDao().getAllTags()
-                    .associateByTo(mutableMapOf()) { it.name.trim().lowercase() }
-                enteredTagNames.forEach { name ->
-                    val key = name.trim().lowercase()
-                    var tagObj = tagsByName[key]
-                    if (tagObj == null) {
-                        val newTagId = db.dreamDao().insertTag(Tag(name = name, colorHex = Tag.AUTO_HEX)).toInt()
-                        tagObj = Tag(id = newTagId, name = name, colorHex = Tag.AUTO_HEX)
-                        tagsByName[key] = tagObj
+                var targetDreamId = editingDreamId
+                db.runInTransaction {
+                    // match these to dream.kt: id, content, creationDate, lastModified, isFavorite
+                    if (!editingExisting) {
+                        val newDream = Dream(
+                            content = content,
+                            creationDate = now,
+                            lastModified = now,
+                            isFavorite = isCurrentlyFavorite
+                        )
+                        targetDreamId = db.dreamDao().insert(newDream).toInt()
+                    } else {
+                        val updatedDream = Dream(
+                            id = targetDreamId,
+                            content = content,
+                            creationDate = existingDream?.creationDate ?: now,
+                            lastModified = now,
+                            isFavorite = isCurrentlyFavorite
+                        )
+                        db.dreamDao().update(updatedDream)
+                        // remove old tag links first
+                        db.dreamDao().deleteTagsForDream(targetDreamId)
                     }
-                    db.dreamDao().insertDreamTagCrossRef(DreamTagCrossRef(targetDreamId, tagObj.id))
+
+                    // save the tags (match existing names case-insensitively)
+                    val tagsByName = db.dreamDao().getAllTags()
+                        .associateByTo(mutableMapOf()) { it.name.trim().lowercase() }
+                    enteredTagNames.forEach { name ->
+                        val key = name.trim().lowercase()
+                        var tagObj = tagsByName[key]
+                        if (tagObj == null) {
+                            val newTagId = db.dreamDao().insertTag(Tag(name = name, colorHex = Tag.AUTO_HEX)).toInt()
+                            tagObj = Tag(id = newTagId, name = name, colorHex = Tag.AUTO_HEX)
+                            tagsByName[key] = tagObj
+                        }
+                        db.dreamDao().insertDreamTagCrossRef(DreamTagCrossRef(targetDreamId, tagObj.id))
+                    }
                 }
+                dreamId = targetDreamId
 
                 runOnUiThread {
                     originalContent = content
