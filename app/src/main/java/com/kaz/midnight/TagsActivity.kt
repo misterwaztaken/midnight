@@ -281,10 +281,10 @@ class TagsActivity : AppCompatActivity() {
         val searchView = searchItem?.actionView as androidx.appcompat.widget.SearchView
 
         // restore any active search without triggering a duplicate refresh
-        searchView.setQuery(currentSearchQuery, false)
         if (currentSearchQuery.isNotEmpty()) {
             searchItem?.expandActionView()
         }
+        searchView.setQuery(currentSearchQuery, false)
 
         searchView.setOnQueryTextListener(object : androidx.appcompat.widget.SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false

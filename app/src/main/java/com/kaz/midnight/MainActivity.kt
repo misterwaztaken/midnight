@@ -128,10 +128,10 @@ class MainActivity : AppCompatActivity() {
         this.searchView = searchView
 
         // restore any active search without triggering a duplicate refresh
-        searchView.setQuery(currentSearchQuery, false)
         if (currentSearchQuery.isNotEmpty()) {
             searchItem?.expandActionView()
         }
+        searchView.setQuery(currentSearchQuery, false)
 
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
