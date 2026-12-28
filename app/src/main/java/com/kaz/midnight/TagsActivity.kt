@@ -15,6 +15,7 @@ import androidx.appcompat.widget.Toolbar
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.floatingactionbutton.FloatingActionButton
+import java.util.concurrent.atomic.AtomicInteger
 
 class TagsActivity : AppCompatActivity() {
 
@@ -22,6 +23,7 @@ class TagsActivity : AppCompatActivity() {
     private lateinit var recyclerView: RecyclerView
     private lateinit var adapter: TagAdapter
     private var currentSearchQuery: String = ""
+    private val refreshGeneration = AtomicInteger(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -48,7 +50,7 @@ class TagsActivity : AppCompatActivity() {
         recyclerView.adapter = adapter
 
         // load tags
-        loadTags()
+        refreshTags()
 
         // add tag button
         findViewById<FloatingActionButton>(R.id.fabAddTag).setOnClickListener {
@@ -56,10 +58,19 @@ class TagsActivity : AppCompatActivity() {
         }
     }
 
-    private fun loadTags() {
+    private fun refreshTags() {
+        val generation = refreshGeneration.incrementAndGet()
+        val query = currentSearchQuery
+
         Thread {
-            val tags = db.dreamDao().getAllTags()
+            val allTags = db.dreamDao().getAllTags()
+            val tags = if (query.isEmpty()) {
+                allTags
+            } else {
+                allTags.filter { it.name.contains(query, ignoreCase = true) }
+            }
             runOnUiThread {
+                if (generation != refreshGeneration.get()) return@runOnUiThread
                 adapter.updateTags(tags)
             }
         }.start()
@@ -207,7 +218,7 @@ class TagsActivity : AppCompatActivity() {
                 } else {
                     db.dreamDao().updateTag(tag.copy(name = name, colorHex = color))
                 }
-                loadTags()
+                runOnUiThread { refreshTags() }
             }.start()
             tagDialog.dismiss()
         }
@@ -225,7 +236,7 @@ class TagsActivity : AppCompatActivity() {
                         db.dreamDao().deleteDreamsForTag(tag.id)
                         db.dreamDao().deleteTag(tag)
                     }
-                    loadTags()
+                    runOnUiThread { refreshTags() }
                 }.start()
             }
             .setNegativeButton(R.string.cancel, null)
@@ -246,21 +257,11 @@ class TagsActivity : AppCompatActivity() {
             override fun onQueryTextSubmit(query: String?): Boolean = false
             override fun onQueryTextChange(newText: String?): Boolean {
                 currentSearchQuery = newText ?: ""
-                filterTags(currentSearchQuery)
+                refreshTags()
                 return true
             }
         })
         return true
-    }
-
-    private fun filterTags(query: String) {
-        Thread {
-            val allTags = db.dreamDao().getAllTags()
-            val filtered = allTags.filter { it.name.contains(query, ignoreCase = true) }
-            runOnUiThread {
-                adapter.updateTags(filtered)
-            }
-        }.start()
     }
 
     override fun onSupportNavigateUp(): Boolean {
