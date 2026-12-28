@@ -25,13 +25,8 @@ interface DreamDao {
     fun deleteById(id: Int)
 
     // search and filter
-    @Query("""
-        SELECT * FROM dreams 
-        WHERE content LIKE :query ESCAPE '\'
-        AND (:favOnly = 0 OR isFavorite = 1) 
-        ORDER BY id DESC
-    """)
-    fun getFilteredDreams(query: String, favOnly: Int): List<Dream>
+    @Query("SELECT * FROM dreams WHERE (:favOnly = 0 OR isFavorite = 1) ORDER BY id DESC")
+    fun getDreamsFilteredByFavorite(favOnly: Int): List<Dream>
 
     // tags
     @Insert(onConflict = OnConflictStrategy.IGNORE)

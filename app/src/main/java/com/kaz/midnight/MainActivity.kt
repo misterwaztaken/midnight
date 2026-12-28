@@ -178,10 +178,11 @@ class MainActivity : AppCompatActivity() {
         Thread {
             // grab dreams based on current search/filters
             val results = if (activeFilterTagIds.isEmpty()) {
-                db.dreamDao().getFilteredDreams(likeContainsPattern(currentSearchQuery), if (isFilterFavoriteOnly) 1 else 0)
+                db.dreamDao().getDreamsFilteredByFavorite(if (isFilterFavoriteOnly) 1 else 0)
+                    .filter { matchesDreamQuery(it.content, currentSearchQuery) }
             } else {
                 db.dreamDao().getDreamsByTags(activeFilterTagIds)
-                    .filter { it.content.contains(currentSearchQuery, ignoreCase = true) }
+                    .filter { matchesDreamQuery(it.content, currentSearchQuery) }
                     .filter { !isFilterFavoriteOnly || it.isFavorite }
                     .distinctBy { it.id }
             }
