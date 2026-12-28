@@ -22,65 +22,83 @@ class SettingsActivity : AppCompatActivity() {
             try {
                 val inputStream = contentResolver.openInputStream(uri)
                 val jsonString = inputStream?.bufferedReader().use { it?.readText() } ?: ""
+                val root = com.google.gson.JsonParser.parseString(jsonString.removePrefix("\uFEFF"))
 
-                val (importedCount, duplicateCount) = try {
-                    // try new format (ExportData with tags and cross-refs)
-                    val backup = com.google.gson.Gson().fromJson(jsonString, ExportData::class.java)
+                var importedCount = 0
+                var duplicateCount = 0
 
-                    // insert tags, mapping old ids to new ids
-                    val tagIdMap = mutableMapOf<Int, Int>()
-                    backup.tags.forEach { tag ->
-                        val existing = db.dreamDao().getTagByName(tag.name)
-                        if (existing != null) {
-                            tagIdMap[tag.id] = existing.id
-                        } else {
-                            val newId = db.dreamDao().insertTag(tag.copy(id = 0))
-                            tagIdMap[tag.id] = newId.toInt()
+                if (root.isJsonObject) {
+                    // new format (ExportData with tags and cross-refs)
+                    val obj = root.asJsonObject
+                    require(
+                        obj["dreams"]?.isJsonArray == true &&
+                            obj["tags"]?.isJsonArray == true &&
+                            obj["crossRefs"]?.isJsonArray == true
+                    ) { "Missing backup fields" }
+                    val backup = com.google.gson.Gson().fromJson(obj, ExportData::class.java)
+
+                    db.runInTransaction {
+                        // insert tags, mapping old ids to new ids
+                        val tagIdMap = mutableMapOf<Int, Int>()
+                        backup.tags.forEach { tag ->
+                            val existing = db.dreamDao().getTagByName(tag.name)
+                            if (existing != null) {
+                                tagIdMap[tag.id] = existing.id
+                            } else {
+                                val newId = db.dreamDao().insertTag(tag.copy(id = 0))
+                                tagIdMap[tag.id] = newId.toInt()
+                            }
                         }
-                    }
 
-                    // insert dreams, mapping old ids to new ids
-                    val dreamIdMap = mutableMapOf<Int, Int>()
-                    var dups = 0
-                    backup.dreams.forEach { dream ->
-                        val existing = db.dreamDao().findDuplicate(dream.content, dream.creationDate)
-                        if (existing == null) {
-                            val newId = db.dreamDao().insert(dream.copy(id = 0))
-                            dreamIdMap[dream.id] = newId.toInt()
-                        } else {
-                            dreamIdMap[dream.id] = existing.id
-                            dups++
+                        // insert dreams, mapping old ids to new ids
+                        val dreamIdMap = mutableMapOf<Int, Int>()
+                        var dups = 0
+                        backup.dreams.forEach { dream ->
+                            val existing = db.dreamDao().findDuplicate(dream.content, dream.creationDate)
+                            if (existing == null) {
+                                val newId = db.dreamDao().insert(dream.copy(id = 0))
+                                dreamIdMap[dream.id] = newId.toInt()
+                            } else {
+                                dreamIdMap[dream.id] = existing.id
+                                dups++
+                            }
                         }
-                    }
 
-                    // restore cross-refs using mapped ids
-                    backup.crossRefs.forEach { ref ->
-                        val newDreamId = dreamIdMap[ref.dreamId]
-                        val newTagId = tagIdMap[ref.tagId]
-                        if (newDreamId != null && newTagId != null) {
-                            db.dreamDao().insertDreamTagCrossRef(
-                                DreamTagCrossRef(dreamId = newDreamId, tagId = newTagId)
-                            )
+                        // restore cross-refs using mapped ids
+                        backup.crossRefs.forEach { ref ->
+                            val newDreamId = dreamIdMap[ref.dreamId]
+                            val newTagId = tagIdMap[ref.tagId]
+                            if (newDreamId != null && newTagId != null) {
+                                db.dreamDao().insertDreamTagCrossRef(
+                                    DreamTagCrossRef(dreamId = newDreamId, tagId = newTagId)
+                                )
+                            }
                         }
-                    }
 
-                    backup.dreams.size - dups to dups
-                } catch (e: Exception) {
-                    // fall back to old format (just a list of dreams, no tags)
+                        importedCount = backup.dreams.size - dups
+                        duplicateCount = dups
+                    }
+                } else if (root.isJsonArray) {
+                    // old format (just a list of dreams, no tags)
                     val listType = object : com.google.gson.reflect.TypeToken<List<Dream>>() {}.type
-                    val importedDreams: List<Dream> = com.google.gson.Gson().fromJson(jsonString, listType)
+                    val importedDreams: List<Dream> = com.google.gson.Gson().fromJson(root, listType)
+                    requireNotNull(importedDreams) { "Empty backup" }
 
-                    var dups = 0
-                    importedDreams.forEach { dream ->
-                        val existing = db.dreamDao().findDuplicate(dream.content, dream.creationDate)
-                        if (existing == null) {
-                            db.dreamDao().insert(dream.copy(id = 0))
-                        } else {
-                            dups++
+                    db.runInTransaction {
+                        var dups = 0
+                        importedDreams.forEach { dream ->
+                            val existing = db.dreamDao().findDuplicate(dream.content, dream.creationDate)
+                            if (existing == null) {
+                                db.dreamDao().insert(dream.copy(id = 0))
+                            } else {
+                                dups++
+                            }
                         }
+                        importedCount = importedDreams.size - dups
+                        duplicateCount = dups
                     }
-
-                    importedDreams.size - dups to dups
+                } else {
+                    throw IllegalArgumentException("Unsupported backup format")
                 }
 
                 runOnUiThread {
