@@ -201,12 +201,16 @@ class EditDreamActivity : AppCompatActivity() {
                     db.dreamDao().deleteTagsForDream(targetDreamId)
                 }
 
-                // save the tags
+                // save the tags (match existing names case-insensitively)
+                val tagsByName = db.dreamDao().getAllTags()
+                    .associateByTo(mutableMapOf()) { it.name.trim().lowercase() }
                 enteredTagNames.forEach { name ->
-                    var tagObj = db.dreamDao().getTagByName(name)
+                    val key = name.trim().lowercase()
+                    var tagObj = tagsByName[key]
                     if (tagObj == null) {
                         val newTagId = db.dreamDao().insertTag(Tag(name = name, colorHex = Tag.AUTO_HEX)).toInt()
                         tagObj = Tag(id = newTagId, name = name, colorHex = Tag.AUTO_HEX)
+                        tagsByName[key] = tagObj
                     }
                     db.dreamDao().insertDreamTagCrossRef(DreamTagCrossRef(targetDreamId, tagObj.id))
                 }

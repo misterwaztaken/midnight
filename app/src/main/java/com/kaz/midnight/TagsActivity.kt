@@ -198,6 +198,8 @@ class TagsActivity : AppCompatActivity() {
             .create()
 
         tagDialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        var dialogDismissed = false
+        tagDialog.setOnDismissListener { dialogDismissed = true }
 
         btnCancel.setOnClickListener { tagDialog.dismiss() }
 
@@ -207,20 +209,41 @@ class TagsActivity : AppCompatActivity() {
             val color = normalizeTagColor(rawColor)
 
             if (name.isEmpty()) return@setOnClickListener
+            if (name.contains(',')) {
+                nameInput.error = getString(R.string.tag_name_no_commas)
+                return@setOnClickListener
+            }
             if (color == null) {
                 hexInput.error = getString(R.string.invalid_tag_color)
                 return@setOnClickListener
             }
 
+            btnConfirm.isEnabled = false
             Thread {
+                val duplicate = db.dreamDao().getAllTags().any {
+                    it.id != tag?.id && it.name.equals(name, ignoreCase = true)
+                }
+                if (duplicate) {
+                    runOnUiThread {
+                        if (!dialogDismissed) {
+                            btnConfirm.isEnabled = true
+                            nameInput.error = getString(R.string.tag_name_exists)
+                        }
+                    }
+                    return@Thread
+                }
+                if (dialogDismissed) return@Thread
+
                 if (tag == null) {
                     db.dreamDao().insertTag(Tag(name = name, colorHex = color))
                 } else {
                     db.dreamDao().updateTag(tag.copy(name = name, colorHex = color))
                 }
-                runOnUiThread { refreshTags() }
+                runOnUiThread {
+                    tagDialog.dismiss()
+                    refreshTags()
+                }
             }.start()
-            tagDialog.dismiss()
         }
 
         tagDialog.show()

@@ -39,14 +39,22 @@ class SettingsActivity : AppCompatActivity() {
 
                     db.runInTransaction {
                         // insert tags, mapping old ids to new ids
+                        val tagsByName = db.dreamDao().getAllTags()
+                            .associateByTo(mutableMapOf()) { it.name.trim().lowercase() }
                         val tagIdMap = mutableMapOf<Int, Int>()
                         backup.tags.forEach { tag ->
-                            val existing = db.dreamDao().getTagByName(tag.name)
+                            val name = tag.name.trim()
+                            val key = name.lowercase()
+                            if (key.isEmpty()) return@forEach
+                            val existing = tagsByName[key]
                             if (existing != null) {
                                 tagIdMap[tag.id] = existing.id
                             } else {
-                                val newId = db.dreamDao().insertTag(tag.copy(id = 0))
-                                tagIdMap[tag.id] = newId.toInt()
+                                val color = normalizeTagColor(tag.colorHex) ?: Tag.DEFAULT_HEX
+                                val newTag = Tag(name = name, colorHex = color)
+                                val newId = db.dreamDao().insertTag(newTag).toInt()
+                                tagsByName[key] = newTag.copy(id = newId)
+                                tagIdMap[tag.id] = newId
                             }
                         }
 
