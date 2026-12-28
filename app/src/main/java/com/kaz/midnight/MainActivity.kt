@@ -175,7 +175,7 @@ class MainActivity : AppCompatActivity() {
         Thread {
             // grab dreams based on current search/filters
             val results = if (activeFilterTagIds.isEmpty()) {
-                db.dreamDao().getFilteredDreams("%$currentSearchQuery%", if (isFilterFavoriteOnly) 1 else 0)
+                db.dreamDao().getFilteredDreams(likeContainsPattern(currentSearchQuery), if (isFilterFavoriteOnly) 1 else 0)
             } else {
                 db.dreamDao().getDreamsByTags(activeFilterTagIds)
                     .filter { it.content.contains(currentSearchQuery, ignoreCase = true) }

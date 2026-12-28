@@ -27,7 +27,7 @@ interface DreamDao {
     // search and filter
     @Query("""
         SELECT * FROM dreams 
-        WHERE content LIKE :query 
+        WHERE content LIKE :query ESCAPE '\'
         AND (:favOnly = 0 OR isFavorite = 1) 
         ORDER BY id DESC
     """)
