@@ -36,8 +36,7 @@
         <activity
             android:name=".SetupActivity"
             android:exported="false"
-            android:label="Setup"
-        />
+            android:label="@string/setup_title" />
 
         <activity
             android:name=".EditDreamActivity"

@@ -14,6 +14,7 @@
     <string name="delete">Delete</string>
 
     <!-- First time setup and stuff -->
+    <string name="setup_title">Setup</string>
     <string name="welcome_title">Welcome to Midnight</string>
     <string name="language">Language</string>
     <string name="start">Start</string>
