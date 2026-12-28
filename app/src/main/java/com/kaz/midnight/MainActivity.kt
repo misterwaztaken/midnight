@@ -142,6 +142,7 @@ class MainActivity : AppCompatActivity() {
         val btnApply = dialogView.findViewById<Button>(R.id.btnApplyFilter)
 
         checkFavorite.isChecked = isFilterFavoriteOnly
+        val selectedTagIds = activeFilterTagIds.toMutableSet()
 
         // load tags into the chip group
         Thread {
@@ -151,11 +152,11 @@ class MainActivity : AppCompatActivity() {
                     val chip = Chip(this)
                     chip.text = tag.name
                     chip.isCheckable = true
-                    chip.isChecked = activeFilterTagIds.contains(tag.id)
+                    chip.isChecked = selectedTagIds.contains(tag.id)
 
                     chip.setOnCheckedChangeListener { _, isChecked ->
-                        if (isChecked) activeFilterTagIds.add(tag.id)
-                        else activeFilterTagIds.remove(tag.id)
+                        if (isChecked) selectedTagIds.add(tag.id)
+                        else selectedTagIds.remove(tag.id)
                     }
                     chipGroup.addView(chip)
                 }
@@ -163,6 +164,8 @@ class MainActivity : AppCompatActivity() {
         }.start()
 
         btnApply.setOnClickListener {
+            activeFilterTagIds.clear()
+            activeFilterTagIds.addAll(selectedTagIds)
             isFilterFavoriteOnly = checkFavorite.isChecked
             refreshList()
             dialog.dismiss()
