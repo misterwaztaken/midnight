@@ -252,6 +252,10 @@ class SettingsActivity : AppCompatActivity() {
         btnExport.visibility = if (showData) View.VISIBLE else View.GONE
         appearanceHeader.visibility = if (showAppearance) View.VISIBLE else View.GONE
         themeLayout.visibility = if (showAppearance) View.VISIBLE else View.GONE
+
+        findViewById<TextInputLayout>(R.id.languageInputLayout).visibility =
+            if (showAppearance) View.VISIBLE else View.GONE
+
         btnAbout.visibility = if (showAbout) View.VISIBLE else View.GONE
     }
 }
