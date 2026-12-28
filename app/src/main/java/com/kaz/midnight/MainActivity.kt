@@ -106,6 +106,9 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_all_dreams -> {
                     activeFilterTagIds.clear()
                     isFilterFavoriteOnly = false
+                    currentSearchQuery = ""
+                    searchView?.setQuery("", false)
+                    searchMenuItem?.collapseActionView()
                     refreshList()
                 }
                 R.id.nav_manage_tags -> startActivity(Intent(this, TagsActivity::class.java))
