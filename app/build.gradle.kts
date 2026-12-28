@@ -68,3 +68,9 @@ dependencies {
     implementation("com.google.code.gson:gson:2.10.1")
 
 }
+
+kapt {
+    arguments {
+        arg("room.schemaLocation", "$projectDir/schemas")
+    }
+}
