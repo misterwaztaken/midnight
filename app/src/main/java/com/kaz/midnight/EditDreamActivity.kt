@@ -15,6 +15,14 @@ class EditDreamActivity : AppCompatActivity() {
     private var dreamId: Int = -1
     private var currentDream: Dream? = null
     private var originalContent: String = "" // track if user changed anything
+    private var originalFavorite: Boolean = false
+    private var originalTags: Set<String> = emptySet()
+
+    private fun parseTagNames(raw: String): List<String> =
+        raw.split(",")
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+            .distinct()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -52,9 +60,11 @@ class EditDreamActivity : AppCompatActivity() {
                 runOnUiThread {
                     currentDream?.let {
                         originalContent = it.content // save original for comparison
+                        originalFavorite = it.isFavorite
                         input.setText(it.content)
                         checkFavorite.isChecked = it.isFavorite
                     }
+                    originalTags = tagsForDream.map { it.name }.toSet()
                     val existingTagsString = tagsForDream.joinToString(", ") { it.name }
                     if (existingTagsString.isNotEmpty()) {
                         tagInput.setText("$existingTagsString, ")
@@ -67,9 +77,14 @@ class EditDreamActivity : AppCompatActivity() {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 val currentContent = input.text.toString().trim()
+                val currentTags = parseTagNames(tagInput.text?.toString() ?: "").toSet()
+                val currentFavorite = checkFavorite.isChecked
 
                 // nothing changed or new empty dream, just close
-                if (currentContent == originalContent.trim()) {
+                if (currentContent == originalContent.trim() &&
+                    currentFavorite == originalFavorite &&
+                    currentTags == originalTags
+                ) {
                     finish()
                 } else {
                     AlertDialog.Builder(this@EditDreamActivity)
@@ -109,9 +124,7 @@ class EditDreamActivity : AppCompatActivity() {
 
             val isCurrentlyFavorite = checkFavorite.isChecked
             val rawTags = tagInput.text?.toString() ?: ""
-            val enteredTagNames = rawTags.split(",")
-                .map { it.trim() }
-                .filter { it.isNotEmpty() }
+            val enteredTagNames = parseTagNames(rawTags)
 
             Thread {
                 val formatter = SimpleDateFormat("MMM dd, yyyy | hh:mm a", Locale.getDefault())
@@ -151,6 +164,8 @@ class EditDreamActivity : AppCompatActivity() {
 
                 runOnUiThread {
                     originalContent = content
+                    originalFavorite = isCurrentlyFavorite
+                    originalTags = enteredTagNames.toSet()
                     finish()
                 }
             }.start()
