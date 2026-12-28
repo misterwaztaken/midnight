@@ -106,6 +106,7 @@
     <string name="tag_name">Nombre de la etiqueta</string>
     <string name="tag_name_hint">p. ej. Lúcido, Pesadilla</string>
     <string name="tag_color">Color de la etiqueta</string>
+    <string name="invalid_tag_color">Introduce un color hexadecimal válido (por ejemplo, #BB86FC)</string>
     <string name="pick">Elegir</string>
     <string name="create">Crear</string>
     <string name="update">Actualizar</string>

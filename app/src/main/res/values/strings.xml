@@ -105,6 +105,7 @@
     <string name="tag_name">Tag Name</string>
     <string name="tag_name_hint">e.g. Lucid, Nightmare</string>
     <string name="tag_color">Tag Color</string>
+    <string name="invalid_tag_color">Enter a valid hex color (for example #BB86FC)</string>
     <string name="pick">Pick</string>
     <string name="create">Create</string>
     <string name="update">Update</string>

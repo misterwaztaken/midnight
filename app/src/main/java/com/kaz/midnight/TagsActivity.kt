@@ -78,7 +78,8 @@ class TagsActivity : AppCompatActivity() {
         dialogTitle.text = if (tag == null) getString(R.string.new_tag) else getString(R.string.edit_tag)
         btnConfirm.text = if (tag == null) getString(R.string.create) else getString(R.string.update)
 
-        var selectedColor = Color.parseColor(tag?.colorHex ?: Tag.DEFAULT_HEX)
+        var selectedColor = parseTagColor(tag?.colorHex ?: Tag.DEFAULT_HEX)
+            ?: Color.parseColor(Tag.DEFAULT_HEX)
 
         fun updatePreview(color: Int) {
             selectedColor = color
@@ -89,7 +90,7 @@ class TagsActivity : AppCompatActivity() {
 
         if (tag != null) {
             nameInput.setText(tag.name)
-            updatePreview(Color.parseColor(tag.colorHex))
+            updatePreview(parseTagColor(tag.colorHex) ?: Color.parseColor(Tag.DEFAULT_HEX))
         } else {
             updatePreview(selectedColor)
         }
@@ -191,19 +192,24 @@ class TagsActivity : AppCompatActivity() {
 
         btnConfirm.setOnClickListener {
             val name = nameInput.text.toString().trim()
-            val color = hexInput.text.toString().trim().ifEmpty { Tag.DEFAULT_HEX }
+            val rawColor = hexInput.text.toString().trim().ifEmpty { Tag.DEFAULT_HEX }
+            val color = normalizeTagColor(rawColor)
 
-            if (name.isNotEmpty()) {
-                Thread {
-                    if (tag == null) {
-                        db.dreamDao().insertTag(Tag(name = name, colorHex = color))
-                    } else {
-                        db.dreamDao().updateTag(tag.copy(name = name, colorHex = color))
-                    }
-                    loadTags()
-                }.start()
-                tagDialog.dismiss()
+            if (name.isEmpty()) return@setOnClickListener
+            if (color == null) {
+                hexInput.error = getString(R.string.invalid_tag_color)
+                return@setOnClickListener
             }
+
+            Thread {
+                if (tag == null) {
+                    db.dreamDao().insertTag(Tag(name = name, colorHex = color))
+                } else {
+                    db.dreamDao().updateTag(tag.copy(name = name, colorHex = color))
+                }
+                loadTags()
+            }.start()
+            tagDialog.dismiss()
         }
 
         tagDialog.show()

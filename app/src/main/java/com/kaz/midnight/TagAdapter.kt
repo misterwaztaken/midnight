@@ -1,6 +1,5 @@
 package com.kaz.midnight
 
-import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
 import android.view.LayoutInflater
 import android.view.View
@@ -32,7 +31,9 @@ class TagAdapter(
 
         // color dot
         val background = holder.tagColorIndicator.background as GradientDrawable
-        background.setColor(Color.parseColor(tag.colorHex))
+        val tagColor = parseTagColor(tag.colorHex)
+            ?: holder.itemView.context.getColor(R.color.text_hint)
+        background.setColor(tagColor)
 
         // click handlers
         // tap row to edit

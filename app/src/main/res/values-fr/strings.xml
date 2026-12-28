@@ -106,6 +106,7 @@
     <string name="tag_name">Nom de l\'étiquette</string>
     <string name="tag_name_hint">p. ex. Lucide, Cauchemar</string>
     <string name="tag_color">Couleur de l\'étiquette</string>
+    <string name="invalid_tag_color">Saisissez une couleur hexadécimale valide (par ex. #BB86FC)</string>
     <string name="pick">Choisir</string>
     <string name="create">Créer</string>
     <string name="update">Mettre à jour</string>
