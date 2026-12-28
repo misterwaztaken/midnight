@@ -36,6 +36,8 @@ class MainActivity : AppCompatActivity() {
     private var currentSearchQuery = ""
     private var activeFilterTagIds = mutableListOf<Int>()
     private var isFilterFavoriteOnly = false
+    private var searchView: SearchView? = null
+    private var searchMenuItem: MenuItem? = null
     private val refreshGeneration = AtomicInteger(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,6 +48,14 @@ class MainActivity : AppCompatActivity() {
 
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
+
+        if (savedInstanceState != null) {
+            currentSearchQuery = savedInstanceState.getString(KEY_SEARCH_QUERY, "") ?: ""
+            activeFilterTagIds.addAll(
+                savedInstanceState.getIntegerArrayList(KEY_FILTER_TAG_IDS) ?: emptyList()
+            )
+            isFilterFavoriteOnly = savedInstanceState.getBoolean(KEY_FILTER_FAVORITE_ONLY, false)
+        }
 
         val done = getSharedPreferences("setup", MODE_PRIVATE)
             .getBoolean("done", false)
@@ -111,6 +121,14 @@ class MainActivity : AppCompatActivity() {
         menuInflater.inflate(R.menu.main_menu, menu)
         val searchItem = menu?.findItem(R.id.action_search)
         val searchView = searchItem?.actionView as SearchView
+        searchMenuItem = searchItem
+        this.searchView = searchView
+
+        // restore any active search without triggering a duplicate refresh
+        searchView.setQuery(currentSearchQuery, false)
+        if (currentSearchQuery.isNotEmpty()) {
+            searchItem?.expandActionView()
+        }
 
         searchView.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean = false
@@ -228,11 +246,24 @@ class MainActivity : AppCompatActivity() {
         refreshList()
     }
 
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(KEY_SEARCH_QUERY, currentSearchQuery)
+        outState.putIntegerArrayList(KEY_FILTER_TAG_IDS, ArrayList(activeFilterTagIds))
+        outState.putBoolean(KEY_FILTER_FAVORITE_ONLY, isFilterFavoriteOnly)
+    }
+
     override fun onBackPressed() {
         if (drawerLayout.isDrawerOpen(GravityCompat.START)) {
             drawerLayout.closeDrawer(GravityCompat.START)
         } else {
             super.onBackPressed()
         }
+    }
+
+    companion object {
+        private const val KEY_SEARCH_QUERY = "search_query"
+        private const val KEY_FILTER_TAG_IDS = "filter_tag_ids"
+        private const val KEY_FILTER_FAVORITE_ONLY = "filter_favorite_only"
     }
 }
