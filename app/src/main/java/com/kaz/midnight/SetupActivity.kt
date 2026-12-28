@@ -25,7 +25,7 @@ class SetupActivity : AppCompatActivity() {
             ArrayAdapter(this, android.R.layout.simple_dropdown_item_1line, languages.map { it.first })
         )
 
-        val currentCode = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        val currentCode = resources.configuration.locales[0].language
         val currentLanguage = languages.find { currentCode.startsWith(it.second) } ?: languages[0]
         languageBox.setText(currentLanguage.first, false)
 
