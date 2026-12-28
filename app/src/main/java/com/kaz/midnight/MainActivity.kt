@@ -23,6 +23,7 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.google.android.material.navigation.NavigationView
+import java.util.concurrent.atomic.AtomicInteger
 
 class MainActivity : AppCompatActivity() {
 
@@ -35,6 +36,7 @@ class MainActivity : AppCompatActivity() {
     private var currentSearchQuery = ""
     private var activeFilterTagIds = mutableListOf<Int>()
     private var isFilterFavoriteOnly = false
+    private val refreshGeneration = AtomicInteger(0)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         // apply saved theme before any views inflate
@@ -175,6 +177,7 @@ class MainActivity : AppCompatActivity() {
 
     // refresh the dream list
     private fun refreshList() {
+        val generation = refreshGeneration.incrementAndGet()
         val query = currentSearchQuery
         val favoriteOnly = isFilterFavoriteOnly
         val requestedTagIds = activeFilterTagIds.toList()
@@ -207,6 +210,7 @@ class MainActivity : AppCompatActivity() {
 
             // update the list on screen
             runOnUiThread {
+                if (generation != refreshGeneration.get()) return@runOnUiThread
                 if (removedTagIds.isNotEmpty()) {
                     activeFilterTagIds.removeAll { it in removedTagIds }
                 }
