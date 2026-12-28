@@ -175,15 +175,28 @@ class MainActivity : AppCompatActivity() {
 
     // refresh the dream list
     private fun refreshList() {
+        val query = currentSearchQuery
+        val favoriteOnly = isFilterFavoriteOnly
+        val requestedTagIds = activeFilterTagIds.toList()
+
         Thread {
-            // grab dreams based on current search/filters
-            val results = if (activeFilterTagIds.isEmpty()) {
-                db.dreamDao().getDreamsFilteredByFavorite(if (isFilterFavoriteOnly) 1 else 0)
-                    .filter { matchesDreamQuery(it.content, currentSearchQuery) }
+            // drop tag filters for tags that have since been deleted
+            val existingTagIds = if (requestedTagIds.isEmpty()) {
+                emptySet()
             } else {
-                db.dreamDao().getDreamsByTags(activeFilterTagIds)
-                    .filter { matchesDreamQuery(it.content, currentSearchQuery) }
-                    .filter { !isFilterFavoriteOnly || it.isFavorite }
+                db.dreamDao().getAllTags().map { it.id }.toSet()
+            }
+            val activeTagIds = requestedTagIds.filter { it in existingTagIds }
+            val removedTagIds = requestedTagIds.filter { it !in existingTagIds }.toSet()
+
+            // grab dreams based on current search/filters
+            val results = if (activeTagIds.isEmpty()) {
+                db.dreamDao().getDreamsFilteredByFavorite(if (favoriteOnly) 1 else 0)
+                    .filter { matchesDreamQuery(it.content, query) }
+            } else {
+                db.dreamDao().getDreamsByTags(activeTagIds)
+                    .filter { matchesDreamQuery(it.content, query) }
+                    .filter { !favoriteOnly || it.isFavorite }
                     .distinctBy { it.id }
             }
 
@@ -194,6 +207,9 @@ class MainActivity : AppCompatActivity() {
 
             // update the list on screen
             runOnUiThread {
+                if (removedTagIds.isNotEmpty()) {
+                    activeFilterTagIds.removeAll { it in removedTagIds }
+                }
                 val isEmpty = results.isEmpty()
                 val rv = findViewById<RecyclerView>(R.id.recyclerViewDreams)
                 adapter.updateList(results)
