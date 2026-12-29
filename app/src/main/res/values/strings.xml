@@ -34,8 +34,8 @@
 
     <!-- Dream editor -->
     <string name="dream_editor">Dream Editor</string>
-    <string name="header_new_dream">NEW DREAM</string>
-    <string name="header_edit_dream">EDIT DREAM</string>
+    <string name="header_new_dream">New Dream</string>
+    <string name="header_edit_dream">Edit Dream</string>
     <string name="dream_content_hint">What happened in the moonlight...?</string>
     <string name="tags_hint">Tags (comma separated)</string>
     <string name="save_to_journal">SAVE TO JOURNAL</string>

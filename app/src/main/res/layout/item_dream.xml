@@ -27,7 +27,7 @@
             android:layout_height="20dp"
             android:layout_alignParentEnd="true"
             android:src="@android:drawable/btn_star_big_on"
-            app:tint="@color/secondary"
+            app:tint="@color/primary"
             android:visibility="visible" />
     </RelativeLayout>
 
