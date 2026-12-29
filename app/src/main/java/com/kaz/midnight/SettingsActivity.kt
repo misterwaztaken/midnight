@@ -6,6 +6,7 @@ import android.view.Menu
 import android.view.View
 import android.widget.*
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SearchView
 import androidx.appcompat.widget.Toolbar
@@ -153,6 +154,11 @@ class SettingsActivity : AppCompatActivity() {
             startActivity(Intent(this, ExportActivity::class.java))
         }
 
+        val btnLockMode = findViewById<Button>(R.id.btnLockMode) // NOTE: will probably change later
+        btnLockMode.setOnClickListener {
+            showLockModeDialog()
+        }
+
         val btnAbout = findViewById<Button>(R.id.btnAbout)
         btnAbout.setOnClickListener {
             startActivity(Intent(this, AboutActivity::class.java))
@@ -243,6 +249,8 @@ class SettingsActivity : AppCompatActivity() {
 
     }
 
+
+
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.settings_menu, menu)
         val searchItem = menu?.findItem(R.id.action_search)
@@ -283,5 +291,20 @@ class SettingsActivity : AppCompatActivity() {
             if (showAppearance) View.VISIBLE else View.GONE
 
         btnAbout.visibility = if (showAbout) View.VISIBLE else View.GONE
+    }
+
+    private fun showLockModeDialog() {
+        val modes = LockMode.values()
+        val labels = arrayOf("Off", "Select", "Full")
+        val current = DreamLock.loadMode(this)
+
+        AlertDialog.Builder(this)
+            .setTitle("Dream lock")
+            .setSingleChoiceItems(labels, current.ordinal) { dialog, which ->
+                val picked = modes[which]
+                DreamLock.saveMode(this, picked)
+                dialog.dismiss()
+            }
+            .show()
     }
 }

@@ -110,6 +110,13 @@
                 app:iconTint="?attr/colorOnSurface"
                 app:strokeColor="@color/primary" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLockMode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Dream lock" /> <!-- TODO: add this to translations and strings and stuff -->
+
+
             <!-- ... and the About section, keeper of peace... but it's actually a button -->
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnAbout"
