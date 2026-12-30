@@ -136,6 +136,12 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    private val checkPinLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            DreamLock.saveMode(this, pendingMode)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // load theme before anything else
         val prefs = getSharedPreferences("prefs", MODE_PRIVATE)
@@ -284,6 +290,7 @@ class SettingsActivity : AppCompatActivity() {
         val themeLayout = findViewById<TextInputLayout>(R.id.themeInputLayout)
         val dataHeader = findViewById<View>(R.id.headerData)
         val appearanceHeader = findViewById<View>(R.id.headerAppearance)
+        val btnLockMode = findViewById<Button>(R.id.btnLockMode)
 
         val showData = q.isEmpty() || getString(R.string.settings_search_keywords_data).lowercase().contains(q)
         val showAppearance = q.isEmpty() || getString(R.string.settings_search_keywords_appearance).lowercase().contains(q)
@@ -292,6 +299,7 @@ class SettingsActivity : AppCompatActivity() {
         dataHeader.visibility = if (showData) View.VISIBLE else View.GONE
         btnImport.visibility = if (showData) View.VISIBLE else View.GONE
         btnExport.visibility = if (showData) View.VISIBLE else View.GONE
+        btnLockMode.visibility = if (showData) View.VISIBLE else View.GONE
         appearanceHeader.visibility = if (showAppearance) View.VISIBLE else View.GONE
         themeLayout.visibility = if (showAppearance) View.VISIBLE else View.GONE
 
@@ -310,12 +318,19 @@ class SettingsActivity : AppCompatActivity() {
             .setTitle("Dream lock")
             .setSingleChoiceItems(labels, current.ordinal) { dialog, which ->
                 val picked = modes[which]
-                if (picked != LockMode.OFF && DreamLock.loadMode(this) == LockMode.OFF) {
+
+                val currentMode = DreamLock.loadMode(this)
+
+                if (picked == currentMode) {
+                    // nothing changed, do nothing
+                } else if (currentMode == LockMode.OFF) {
                     pendingMode = picked
                     val intent = Intent(this, PinActivity::class.java).putExtra("SETTING_PIN", true)
                     setPinLauncher.launch(intent)
                 } else {
-                    DreamLock.saveMode(this, picked)
+                    pendingMode = picked
+                    val intent = Intent(this, PinActivity::class.java).putExtra("SETTING_PIN", false)
+                    checkPinLauncher.launch(intent)
                 }
                 dialog.dismiss()
             }
