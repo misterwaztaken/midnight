@@ -196,9 +196,26 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
     }
 
+    private fun showLocked() {
+        findViewById<RecyclerView>(R.id.recyclerViewDreams).visibility = View.GONE
+        emptyState.text = "Dreams are locked. Tap to unlock."
+        emptyState.visibility = View.VISIBLE
+        emptyState.setOnClickListener {
+            val intent = Intent(this, PinActivity::class.java).putExtra("SETTING_PIN", false)
+            startActivity(intent)
+        }
+    }
+
     // refresh the dream list
     private fun refreshList() {
         val generation = refreshGeneration.incrementAndGet()
+        val mode = DreamLock.loadMode(this)
+        if (!DreamLock.canView(mode, dreamIsLocked = false)) {
+            showLocked()
+            return
+        }
+        emptyState.setOnClickListener(null)
+
         val query = currentSearchQuery
         val favoriteOnly = isFilterFavoriteOnly
         val requestedTagIds = activeFilterTagIds.toList()
