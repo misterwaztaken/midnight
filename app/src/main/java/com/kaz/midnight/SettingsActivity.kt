@@ -128,6 +128,14 @@ class SettingsActivity : AppCompatActivity() {
         uri?.let { performImport(it) }
     }
 
+    private var pendingMode = LockMode.OFF
+
+    private val setPinLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            DreamLock.saveMode(this, pendingMode)
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         // load theme before anything else
         val prefs = getSharedPreferences("prefs", MODE_PRIVATE)
@@ -302,7 +310,13 @@ class SettingsActivity : AppCompatActivity() {
             .setTitle("Dream lock")
             .setSingleChoiceItems(labels, current.ordinal) { dialog, which ->
                 val picked = modes[which]
-                DreamLock.saveMode(this, picked)
+                if (picked != LockMode.OFF && DreamLock.loadMode(this) == LockMode.OFF) {
+                    pendingMode = picked
+                    val intent = Intent(this, PinActivity::class.java).putExtra("SETTING_PIN", true)
+                    setPinLauncher.launch(intent)
+                } else {
+                    DreamLock.saveMode(this, picked)
+                }
                 dialog.dismiss()
             }
             .show()

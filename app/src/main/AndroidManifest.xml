@@ -54,6 +54,11 @@
             android:exported="false"
             android:label="@string/export_and_backup" />
 
+        <activity
+            android:name=".PinActivity"
+            android:exported="false"
+            android:label="Enter PIN" />
+
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"
